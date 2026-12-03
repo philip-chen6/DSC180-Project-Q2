@@ -23,6 +23,9 @@ def load_run(log):
     run["log_sha256"] = hashlib.sha256(raw_log).hexdigest()
     run["errors"] = list(dict.fromkeys(re.findall(
         r"(?:^|\]\s+)((?:\w+\.)*\w*(?:Error|Exception): .+)$", text, re.MULTILINE)))
+    host_errors = OUTPUT / f"{tag}.host-errors.txt"
+    if host_errors.is_file():
+        run["host_errors"] = host_errors.read_text(encoding="utf-8-sig").splitlines()
     if status and not run["errors"]:
         run["last_log_lines"] = [line for line in text.splitlines() if line.strip()][-6:]
     run["kernel_evidence"] = list(dict.fromkeys(line.split("] ")[-1] for line in text.splitlines()

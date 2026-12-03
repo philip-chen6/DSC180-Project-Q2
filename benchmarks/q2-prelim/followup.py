@@ -157,6 +157,8 @@ def run(args, memory):
                 "software": {name: importlib.metadata.version(name) for name in ("torch", "vllm", "transformers", "math-verify")},
                 "batch_invariant": os.getenv("VLLM_BATCH_INVARIANT", "0"), "temperature": 0 if greedy else 1,
                 "top_p": 1.0, "seed_rule": "42 + original dataset row index",
+                "build_env": {name: os.environ[name] for name in ("MAX_JOBS", "FLASHINFER_NVCC_THREADS")
+                              if name in os.environ},
                 "prompt_token_sha256": hashlib.sha256(json.dumps(prompt_ids).encode()).hexdigest()}
     groups, time = [], 0.0
     with output.open("w", encoding="utf-8") as stream:
