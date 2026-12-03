@@ -100,54 +100,71 @@ def scan_dataset(key, repo):
     import pyarrow.parquet as pq
 
     info = HfApi().dataset_info(repo, files_metadata=True)
-    paths = sorted(f.rfilename for f in info.siblings if f.rfilename.endswith(".parquet"))
+    paths = sorted(f.rfilename for f in info.siblings if f.rfilename.endswith((".parquet", ".jsonl")))
     if not paths:
-        raise ValueError(f"No Parquet files in the pinned {repo} tree")
+        raise ValueError(f"No Parquet or JSON Lines files in the pinned {repo} tree")
     unique = {}
+    disagreement = {}
     counts = {"rows": 0, "parsed_rows": 0, "conflicting_reference_rows": 0}
     files, failures = [], []
     for path in paths:
-        filename = hf_hub_download(repo, path, revision=info.sha, repo_type="dataset")
-        table = pq.ParquetFile(filename)
-        files.append({"path": path, "rows": table.metadata.num_rows, "bytes": Path(filename).stat().st_size,
-                      "schema": table.schema_arrow.names})
-        for batch in table.iter_batches(batch_size=4096):
-            for row in batch.to_pylist():
-                problem, answer = problem_fields(key, row)
-                answer = str(answer) if answer is not None else ""
-                index = counts["rows"]
-                counts["rows"] += 1
-                parsed = bool(parse_reference(answer))
-                counts["parsed_rows"] += int(parsed)
-                if not parsed and len(failures) < 5:
-                    failures.append({"row": index, "answer": answer})
-                normalized = normalize_problem(problem)
-                item = {"row": index, "problem": problem, "answer": answer,
-                        "problem_sha256": hashlib.sha256(normalized.encode()).hexdigest()}
-                previous = unique.setdefault(normalized if key == "dapo" else index, item)
-                counts["conflicting_reference_rows"] += int(previous["answer"] != answer)
+        filename = Path(hf_hub_download(repo, path, revision=info.sha, repo_type="dataset"))
+        if path.endswith(".parquet"):
+            table = pq.ParquetFile(filename)
+            rows = (row for batch in table.iter_batches(batch_size=4096) for row in batch.to_pylist())
+        else:
+            rows = (json.loads(line) for line in filename.read_text(encoding="utf-8").splitlines() if line.strip())
+        first = counts["rows"]
+        columns = None
+        for row in rows:
+            if columns is None:
+                columns = list(row)
+            problem, answer = problem_fields(key, row)
+            answer = str(answer) if answer is not None else ""
+            index = counts["rows"]
+            counts["rows"] += 1
+            parsed = bool(parse_reference(answer))
+            counts["parsed_rows"] += int(parsed)
+            if not parsed and len(failures) < 5:
+                failures.append({"row": index, "answer": answer})
+            normalized = normalize_problem(problem)
+            item = {"row": index, "problem": problem, "answer": answer,
+                    "problem_sha256": hashlib.sha256(normalized.encode()).hexdigest()}
+            previous = unique.setdefault(normalized if key == "dapo" else index, item)
+            counts["conflicting_reference_rows"] += int(previous["answer"] != answer)
+            if previous["answer"] != answer:
+                disagreement.setdefault(item["problem_sha256"], {previous["answer"]}).add(answer)
+        files.append({"path": path, "rows": counts["rows"] - first, "bytes": filename.stat().st_size,
+                      "schema": columns})
     selected = list(unique.values())
     if key == "dapo":
         selected = random.Random(SEED).sample(selected, 64)
     write_json(LOCAL / f"{key}-questions.json", selected)
     return {"repo": repo, "revision": info.sha, "files": files, **counts,
             "unique_problems": len(unique) if key == "dapo" else None,
+            "problems_with_different_reference_strings": len(disagreement),
+            "selected_problems_with_different_reference_strings": [item["row"] for item in selected
+                                                                    if item["problem_sha256"] in disagreement],
+            "different_reference_examples": [{"problem_sha256": key, "answers": sorted(answers)}
+                                             for key, answers in list(disagreement.items())[:5]],
             "reference_parse_fraction": counts["parsed_rows"] / counts["rows"],
             "parse_failure_examples": failures,
             "selection": [{"row": item["row"], "problem_sha256": item["problem_sha256"]} for item in selected]}
 
 
-def data():
+def data(rescan):
     path = ROOT / "data.json"
     report = read_json(path) if path.exists() else {
         "math_verify_version": importlib.metadata.version("math-verify"), "selection_seed": SEED, "datasets": {},
     }
     for key, repo in DATASETS.items():
         previous = report["datasets"].get(key, {})
-        if "rows" in previous and (LOCAL / f"{key}-questions.json").exists():
+        if key not in rescan and "rows" in previous and (LOCAL / f"{key}-questions.json").exists():
             continue
         try:
             report["datasets"][key] = scan_dataset(key, repo)
+            if "error" in previous:
+                report.setdefault("recovered_errors", {})[key] = previous["error"]
             result = report["datasets"][key]
             print(key, result["rows"], result["unique_problems"], result["parsed_rows"], flush=True)
         except Exception:
@@ -160,8 +177,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=["data", "models"])
     parser.add_argument("--download", nargs="*", choices=MODELS, default=[])
+    parser.add_argument("--rescan", nargs="*", choices=DATASETS, default=[])
     args = parser.parse_args()
     if args.phase == "models":
         models(args.download)
     else:
-        data()
+        data(args.rescan)

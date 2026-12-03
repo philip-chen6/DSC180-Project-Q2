@@ -1,0 +1,162 @@
+{
+  "public_rl_checkpoints": [
+    {
+      "repo": "TIE-Pilot/qwen3-4b-grpo-dapo-ckpts",
+      "revision": "5db82f225ad535126ab063e3117310d48e6d943c",
+      "source": "https://huggingface.co/TIE-Pilot/qwen3-4b-grpo-dapo-ckpts",
+      "policy": "Qwen/Qwen3-4B",
+      "algorithm": "GRPO",
+      "training_data": "DAPO-Math",
+      "sequences": [
+        {
+          "checkpoints": [
+            "step_10",
+            "step_20",
+            "step_30",
+            "step_40",
+            "step_50",
+            "step_60",
+            "step_70",
+            "step_80",
+            "step_90",
+            "step_100",
+            "step_110",
+            "step_120",
+            "step_130",
+            "step_140",
+            "step_150",
+            "step_160",
+            "step_170",
+            "step_180",
+            "step_190",
+            "step_200",
+            "step_210",
+            "step_220",
+            "step_230",
+            "step_240",
+            "step_250"
+          ],
+          "count_including_final": 25
+        }
+      ]
+    },
+    {
+      "repo": "L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps",
+      "revision": "371b39c4c2ff92ea30480ab3233561ca0cc22164",
+      "source": "https://huggingface.co/L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps",
+      "policy": "Qwen/Qwen3-4B-Base",
+      "algorithm": "GSPO",
+      "thinking_enabled": true,
+      "training_data": "BytedTsinghua-SIA/DAPO-Math-17k",
+      "sequences": [
+        {
+          "checkpoints": {
+            "step-10": "39a27fc43bf0b565722a017e5b771cd393f8163e",
+            "step-20": "775483adeee2e427d77f60fca564d2e56f4b49e7",
+            "step-30": "a56bb99060fa26d26edb6caba1696512b01e8f7a",
+            "step-40": "9cc6d74844e4dcf02f99c7bc07d14a0ae3d81ae4",
+            "step-50": "b70ac179c5d4d08ff4fa574463b838f0158c4c0c",
+            "step-60": "e8c15f0227d127bc2fa9ee96de36b25561dab61b",
+            "step-70": "f8f077c833b7aca74942911f922c6e76762bef3a",
+            "step-80": "f7f4e9d64cc2376ef22382d170e12b00bee80220",
+            "step-90": "31a1ec2ac8979d068dca10322ab7fe3bfb10dcb2",
+            "step-100": "26620f80e21ad8a9598be7ec5e181232345c0df4",
+            "step-110": "315c8212cebb5bc51e912d8b05f9a115b4fd0d5f",
+            "step-120": "0864074d6e12e702a0953ddd6e6063a39f5da684",
+            "step-130": "1f7e9902a3af4737b49a8580df5d8f97af95d56e",
+            "step-140": "12e959eb24fb6bc86f40587a30702101fd6688ef",
+            "step-150": "53f210012c226be6960431711a9bc3f3b0b2614f",
+            "step-160": "440cde3be2cfec8a85255e24f5196b3858d09c34",
+            "step-170": "1468882840e48ee27756fad323ba0c9a9f050c65",
+            "step-180": "204b10375dab48ca24a98395c9a065040c2100b6",
+            "step-190": "fd5c382b0d55958effa39e561216dd2b47056def",
+            "step-200": "ebcf8f695b4e87aab950b6ccc9c3d490cb48b59d",
+            "step-210": "675980f07cf5e4b8e60b757e314fba558083ba9c",
+            "step-220": "0f67b1a3eff804dee551efa3b634e118ba3bdeb3",
+            "step-230": "16a991414d0de2c5ecab0af1516ac57f0be6ebdc",
+            "step-240": "23b2c98ec90997f3c9df3697d7d19236faf42e41",
+            "step-250": "bde1ad5cec8ee05f8f6b1386eeb100eb73b4a387",
+            "step-260": "ad912786bd325efea9b1f81d257d73ddccd1c0e0",
+            "step-270": "bead0a0b4aa4b11f484816a5e63cfe21d8339c85",
+            "step-280": "4b47f1cdb27a8525c9961339e2e2198e7a719f08",
+            "step-290": "b710561ea5004f673e483cb7fea2ca8699e70653",
+            "step-300": "08ab09f76dd8e7806fc22fb4bfd886955e24bfe2",
+            "step-310": "d6c8fabe4308c0878fe58e3301466467e0d03dc6",
+            "step-320": "61af4bbe0334f25f2082f6a9bc89b2c1b6ac933c",
+            "step-330": "f4913ecd48a4decbbdd2d52926bc9d62a3476158",
+            "step-340": "a2b5238aee0fe9182f0e5e7baefa13c2ab924547",
+            "step-350": "5c4436e18413e4ea6fe91a429d19b37dbbca27a8",
+            "step-360": "fe8d2a55e46cdfc845a6a84af69d97a5081a479d",
+            "step-370": "a37a07853853d1556afb9b3aeba6aba54cc8a1d4",
+            "step-380": "daf8fb5274cc8f74b7b7363d90a1e8ef39e82d43",
+            "step-390": "f7c854310e046dfe49a9d61e217aed9cf154669a",
+            "step-400": "8be4cf4f4e6c66ad1e1d424ba025546f2797425f",
+            "step-410": "76708330c399b0b8644792fbcbcb884cee3c95d2",
+            "step-420": "4e8606da8182398b4c03331a03926fb2acfd1b38",
+            "step-430": "0d2bd6f9ce100985f9c9d065851083f9e79a96f3",
+            "step-440": "b75e3e2e9a524413a0fe7f4414f30f1ff29d45e4",
+            "step-450": "3dc8c8b97386f8f1a68e96ccb896c6de68aa0129",
+            "step-460": "0d7f7b0ca63d7ecc433be36f612f4c3381bcab4e",
+            "step-470": "27f1bb69ec974482fbb61c3b807fb3dbdcc3d77f",
+            "step-480": "ca18903ddb3ddf262260912158557e2fcf2afb87",
+            "step-490": "4a8093b5fc3290d05e9fd5dba17260d2a3ade4bd",
+            "step-500": "3867ee4509748eb92b75c0ba8681bf6935b857b2",
+            "step-510": "c5c13249d433c1c5b4a93d3d7563dff1835f98d5",
+            "step-520": "1ed72a6fb9fc41813ea375042ad218c7b8bc1447",
+            "step-530": "4cf64dd6828ae50dcf66563deb1b92f5d79fdccf",
+            "step-540": "a9d9df5853acb69a470dc63fd077667e784943e4"
+          },
+          "count_including_final": 54
+        }
+      ]
+    },
+    {
+      "repo": "amphora/rlmath-agentic-grpo-checkpoints",
+      "revision": "1bd7e7d1e6a2853d520bc3d3c5b8f80a105eb77a",
+      "source": "https://huggingface.co/amphora/rlmath-agentic-grpo-checkpoints",
+      "algorithm": "agentic GRPO",
+      "sequences": [
+        {
+          "run": "qwen3.5-4b/rlmath_q35_4b_aav_s19kp4704_mlxp_v1",
+          "checkpoints": [
+            "qwen3.5-4b/rlmath_q35_4b_aav_s19kp4704_mlxp_v1/step_20",
+            "qwen3.5-4b/rlmath_q35_4b_aav_s19kp4704_mlxp_v1/step_40"
+          ],
+          "count": 2
+        }
+      ],
+      "training_data": "rlmath per the repository card. The card does not specify the training split for the sequence found in the current file tree.",
+      "note": "Counts use published safetensors in the pinned file tree. The card lists additional older runs that are absent from that tree.",
+      "initial_lookup_error": "RuntimeError: No public safetensors found for qwen3.5-4b/rlmath_q35_4b_kt_v1"
+    },
+    {
+      "repo": "qcz/rlcr-readout-qwen3.5-4b-math-rlvr",
+      "revision": "cc638382134d07f4141aa5f605331ac2fe2a6778",
+      "source": "https://huggingface.co/qcz/rlcr-readout-qwen3.5-4b-math-rlvr",
+      "policy": "Qwen3.5-4B",
+      "algorithm": "CISPO / math RLVR",
+      "training_data": null,
+      "note": "The public card describes math RLVR and the answer-and-confidence prompt. It does not name the training dataset.",
+      "sequences": [
+        {
+          "checkpoints": [
+            "iter_20",
+            "iter_40",
+            "iter_60",
+            "iter_80",
+            "iter_100"
+          ],
+          "count": 5
+        }
+      ]
+    }
+  ],
+  "nemo_automodel": {
+    "recipe": "https://docs.nvidia.com/nemo/automodel/v0.7/recipes-e2e-examples/dflash-speculative-decoding",
+    "supported_targets_in_recipe": "Qwen3 and Qwen3.5 dense and MoE, including multimodal conditional-generation variants. The recipe names Qwen3.8-27B as an example.",
+    "hardware_in_recipe": "The example runs two local processes for Qwen3-8B. DDP replicates the frozen target by default; target tensor parallelism is available. GPU FlexAttention is the main path, with an SDPA fallback. The recipe gives no GPU SKU or minimum VRAM.",
+    "data_in_recipe": "Open-PerfectBlend prompts with responses regenerated by the target, in OpenAI messages format.",
+    "upstream_examples": "https://github.com/NVIDIA-NeMo/Automodel/tree/main/examples/speculative",
+    "upstream_extra_target": "The upstream registry documentation additionally describes standard DFlash for Kimi K3 on SDPA."
+  }
+}
