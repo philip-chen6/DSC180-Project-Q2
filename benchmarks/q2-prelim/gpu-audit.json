@@ -11,6 +11,18 @@
       ],
       "result": "fp8-dapo.json",
       "audited_samples": 512
+    },
+    "fp8-math500": {
+      "exit_code": 0,
+      "log_sha256": "be83c38aac210fb7a423b362aeb95cd7f6f814802f39466b5839e78493f2b55e",
+      "reported_concurrency": [
+        {
+          "context_tokens": 5120,
+          "sequences": 18.75
+        }
+      ],
+      "result": "fp8-math500.json",
+      "audited_samples": 500
     }
   },
   "dflash_comparisons": {}

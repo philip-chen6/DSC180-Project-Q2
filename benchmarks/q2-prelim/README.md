@@ -18,6 +18,7 @@ only, with non-thinking chat formatting and no policy updates.
 | Local hardware and software | [Environment capture](environment.json) | RTX 5070 with 12,227 MiB visible, compute capability 12.0, NVIDIA driver 621.01. Ubuntu 24.04.5 under WSL2, Python 3.12.3, PyTorch 2.13.0 (CUDA 13.0), vLLM 0.32.0, Transformers 5.19.0, Datasets 4.7.0, Math-Verify 0.9.0. |
 | FP8 base policy, DAPO | [64 problems × 8 samples](fp8-dapo.json) | Accuracy 194/512 (37.89%), mixed 23/64 (35.94%). Length median/mean/p90/p95/max 4,096 / 3,187.46 / 4,096 / 4,096 / 4,096 tokens. Cap hits 311/512 (60.74%). Peak 11,062 MiB, configured cap 16 sequences, vLLM reports 15.50× at 5,120 context tokens. 1,158.58 tok/s over 1,408.60 s. |
 | FP8 base policy, matched DAPO subset | [First 16 of the same FP8 groups](fp8-dapo.json) | Accuracy 52/128 (40.63%), mixed 6/16 (37.50%). Length median/mean/p90/p95/max 4,096 / 3,259.25 / 4,096 / 4,096 / 4,096. Cap hits 81/128 (63.28%). |
+| FP8 base policy, MATH-500 | [500 problems × 1 sample](fp8-math500.json) | Accuracy 423/500 (84.60%). Length median/mean/p90/p95/max 904.5 / 1,469.29 / 4,096 / 4,096 / 4,096 tokens. Cap hits 74/500 (14.80%). Peak 12,098 MiB, configured cap 16 sequences, vLLM reports 18.75× at 5,120 context tokens. 776.10 tok/s over 946.59 s. |
 | Public GRPO sequence | [`TIE-Pilot/qwen3-4b-grpo-dapo-ckpts`](https://huggingface.co/TIE-Pilot/qwen3-4b-grpo-dapo-ckpts) | 25 Qwen3-4B checkpoints including the final one. DAPO-Math, steps 10–250, every 10 steps. |
 | Public GSPO sequence | [`L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps`](https://huggingface.co/L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps) | 54 step branches including the final one. Qwen3-4B-Base with thinking enabled, DAPO-Math-17K, steps 10–540, every 10 steps. |
 | Public agentic GRPO sequence | [`amphora/rlmath-agentic-grpo-checkpoints`](https://huggingface.co/amphora/rlmath-agentic-grpo-checkpoints) | 2 Qwen3.5-4B checkpoints in the current tree, steps 20 and 40. The card describes rlmath construction and optimization tasks. It gives no exact training split for these files. |
@@ -58,6 +59,7 @@ python benchmarks/q2-prelim/prepare.py data
 python benchmarks/q2-prelim/prepare.py models --download target draft
 python benchmarks/q2-prelim/lookups.py
 bash benchmarks/q2-prelim/run.sh fp8-dapo dapo --problems 64 --samples 8
+bash benchmarks/q2-prelim/run.sh fp8-math500 math500 --problems 500
 ```
 
 [Model manifest](models.json) records exact weight-file bytes from Hub metadata.
