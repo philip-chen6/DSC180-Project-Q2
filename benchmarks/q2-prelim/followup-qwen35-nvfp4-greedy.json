@@ -1,0 +1,74 @@
+{
+  "baseline_run": "qwen35-nvfp4-greedy-base",
+  "speculative_run": "qwen35-nvfp4-greedy-spec",
+  "target": {
+    "repo": "axteam/Qwen3.5-4B-NVFP4",
+    "revision": "8fc924c561a9f3334cd65abc5444112c9afcbd61",
+    "weight_files": {
+      "model.safetensors": 5400790080,
+      "model_mtp.safetensors": 241200704
+    },
+    "base": "Qwen/Qwen3.5-4B",
+    "download": {
+      "transport": "Hugging Face Hub snapshot",
+      "verified_pinned_weight_sizes": true
+    }
+  },
+  "batch_invariant": "0",
+  "greedy_cap": 4096,
+  "prompts": 3,
+  "token_sequence_mismatches": 3,
+  "differences": [
+    {
+      "row": 3720,
+      "first_divergence_zero_based": 40,
+      "base_token_id": 13962,
+      "spec_token_id": 760,
+      "base_token": {
+        "logprob": -0.6730448603630066,
+        "decoded_token": "###"
+      },
+      "spec_token": {
+        "logprob": -0.2917107939720154,
+        "decoded_token": "The"
+      },
+      "base_answer": null,
+      "spec_answer": null,
+      "answers_agree": null
+    },
+    {
+      "row": 825,
+      "first_divergence_zero_based": 0,
+      "base_token_id": 9764,
+      "spec_token_id": 1206,
+      "base_token": {
+        "logprob": -0.4291776120662689,
+        "decoded_token": "Let"
+      },
+      "spec_token": {
+        "logprob": -0.5238306522369385,
+        "decoded_token": "To"
+      },
+      "base_answer": null,
+      "spec_answer": "5",
+      "answers_agree": null
+    },
+    {
+      "row": 9370,
+      "first_divergence_zero_based": 73,
+      "base_token_id": 68490,
+      "spec_token_id": 36189,
+      "base_token": {
+        "logprob": -0.847801148891449,
+        "decoded_token": " Understand"
+      },
+      "spec_token": {
+        "logprob": -0.7879130840301514,
+        "decoded_token": " Analy"
+      },
+      "base_answer": "8204",
+      "spec_answer": "8204",
+      "answers_agree": true
+    }
+  ]
+}
