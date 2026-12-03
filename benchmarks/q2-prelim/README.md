@@ -23,11 +23,13 @@ only, with non-thinking chat formatting and no policy updates.
 | FP8 DFlash, vLLM | [Baseline](dflash-fp8-base.json) and [DFlash](dflash-fp8-spec.json) on the same 32 DAPO problems | 102.41 → 284.11 tok/s, 2.774×. Mean acceptance length 4.56 tokens, 79,046 accepted of 155,393 proposals in 22,199 verification steps. Peak 10,588 → 10,598 MiB. Greedy gate failed with 3/3 different strings. |
 | BF16 DFlash, vLLM | [Baseline](dflash-bf16-base.json) and [DFlash](dflash-bf16-spec.json) on the same 32 DAPO problems | 36.49 → 139.11 tok/s, 3.812×. Mean acceptance length 4.60 tokens, 82,227 accepted of 159,810 proposals in 22,830 verification steps. Peak 11,778 → 11,948 MiB. Greedy gate failed with 3/3 different strings. |
 | SGLang DFlash fallback | [SGLang 1.0.0, PyTorch 2.14.1](fallbacks.json). Same pinned pair, FP8 target, 0.82 static memory fraction, request cap 8. | Exit 1 during scheduler startup. The hybrid state cache reported `max_mamba_cache_size=4`, `mamba_ratio=5`, and `max_num_reqs=0`. No timing or greedy result. |
+| Transformers DFlash fallback | [Non-thinking Qwen3-4B pair](fallbacks.json), separate `dflash[local]` venv | The two parallel commands reached their 13-minute limits with both observed exits at 1. Pip was downloading the NCCL wheel and the Hub transfer had completed 8/10 target files. No GPU result. |
 | Public GRPO sequence | [`TIE-Pilot/qwen3-4b-grpo-dapo-ckpts`](https://huggingface.co/TIE-Pilot/qwen3-4b-grpo-dapo-ckpts) | 25 Qwen3-4B checkpoints including the final one. DAPO-Math, steps 10–250, every 10 steps. |
 | Public GSPO sequence | [`L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps`](https://huggingface.co/L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps) | 54 step branches including the final one. Qwen3-4B-Base with thinking enabled, DAPO-Math-17K, steps 10–540, every 10 steps. |
 | Public agentic GRPO sequence | [`amphora/rlmath-agentic-grpo-checkpoints`](https://huggingface.co/amphora/rlmath-agentic-grpo-checkpoints) | 2 Qwen3.5-4B checkpoints in the current tree, steps 20 and 40. The card describes rlmath construction and optimization tasks. It gives no exact training split for these files. |
 | Public CISPO sequence | [`qcz/rlcr-readout-qwen3.5-4b-math-rlvr`](https://huggingface.co/qcz/rlcr-readout-qwen3.5-4b-math-rlvr) | 5 Qwen3.5-4B checkpoints, at iterations 20, 40, 60, 80 and 100. The card describes math RLVR with answer-and-confidence prompts and leaves the training dataset unnamed. |
 | NeMo DFlash training | [NeMo AutoModel v0.7 recipe](https://docs.nvidia.com/nemo/automodel/v0.7/recipes-e2e-examples/dflash-speculative-decoding) | Supports dense and MoE Qwen3/Qwen3.5 and text draft training against supported multimodal variants. The Qwen3-8B example launches 2 local processes. The recipe describes dedicated GPU FlexAttention and an SDPA fallback, and provides no GPU SKU or minimum VRAM. |
+| Validation | Q2 vLLM environment and [GPU audit](gpu-audit.json) | 129 existing CPU tests passed. All 1,268 completed sampled outputs were rescored, and both 3-prompt vLLM greedy comparisons were checked. |
 
 ## Data selection and scoring
 
@@ -122,3 +124,19 @@ document performance while exact output equivalence remains open.
   No such file or directory: 'ninja'`. The venv-local executable fixed that
   prerequisite. With both models loaded, scheduler initialization failed on
   the hybrid state cache. [Exact errors and log hashes](fallbacks.json)
+- The bounded Transformers fallback commands ended while downloading the
+  dependencies and pinned model files. The compiled smoke script is available
+  for a later run. No Transformers generation was attempted within this window.
+
+## Proposal implications
+
+DAPO's repeats make the unique problem count the useful unit for drawing prompts.
+Review the 12 conflicting reference groups before choosing the training split.
+The high cap-hit rate in both matched-precision runs makes the rollout length
+budget important even with non-thinking formatting. Measure how changing that
+budget affects reward and mixed-group coverage before sizing the NRP run.
+
+Both vLLM DFlash profiles accelerated serial decoding and failed the exact
+greedy gate. Establish a matched correctness control before interpreting
+acceptance changes across RL checkpoints. The public TIE-Pilot series permits
+that next test with the non-thinking Qwen3-4B pair before training a new policy.

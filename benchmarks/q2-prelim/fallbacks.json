@@ -32,5 +32,25 @@
       }
     ],
     "sampled_completions": 0
+  },
+  "transformers": {
+    "candidate": "dflash[local]",
+    "resolved_dflash": "0.1.1",
+    "resolved_torch": "2.15.0",
+    "resolved_transformers": "5.25.0",
+    "venv": "/home/philip/venvs/dsc180a-q2-dflash",
+    "timeout_seconds_per_parallel_command": 780,
+    "gpu_attempted": false,
+    "note": "Both bounded commands ended before installing the runtime or caching the pinned pair.",
+    "install": {
+      "observed_exit_code": 1,
+      "last_line": "Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl (216.0 MB)",
+      "log_sha256": "2f7e4b07444510b99dd31c77a52368b4bc3c14192c1aec78f2e50c7beb4223c4"
+    },
+    "download": {
+      "observed_exit_code": 1,
+      "last_line": "Fetching 10 files:  80%|████████  | 8/10 [12:32<05:37, 168.60s/it]",
+      "log_sha256": "97c201a6545364fe0c22c0e93dca5a2adc5aad3133094325402f076d8c29533c"
+    }
   }
 }
