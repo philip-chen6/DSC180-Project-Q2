@@ -10,7 +10,21 @@
         }
       ],
       "result": "bf16-dapo.json",
+      "archive_sha256": "e94230dd46c9729adc8f8139f2af09e47f762d6667b321eab310d694597c0eaa",
       "audited_samples": 128
+    },
+    "dflash-bf16-base": {
+      "exit_code": 0,
+      "log_sha256": "6d08a0504886e74ca7678cbf8f80babc04ec586c6be01feb6307c2e679993699",
+      "reported_concurrency": [
+        {
+          "context_tokens": 4608,
+          "sequences": 9.93
+        }
+      ],
+      "result": "dflash-bf16-base.json",
+      "archive_sha256": "06221febe135d23a787cd47c747545a5c73888e846e5a693ebfda3148bdfebf6",
+      "audited_samples": 32
     },
     "dflash-bf16-spec": {
       "exit_code": 0,
@@ -22,6 +36,7 @@
         }
       ],
       "result": "dflash-bf16-spec.json",
+      "archive_sha256": "7844af2d16970b729b19b3a12624aa45ae01d73ab88ca0e3f3d1b9a8766103d2",
       "audited_samples": 32
     },
     "dflash-fp8-base": {
@@ -34,6 +49,7 @@
         }
       ],
       "result": "dflash-fp8-base.json",
+      "archive_sha256": "2abe71b07d5c069c6149571388c9e0f04d13c699e617c5992560ffe337fe3d08",
       "audited_samples": 32
     },
     "dflash-fp8-spec": {
@@ -46,6 +62,7 @@
         }
       ],
       "result": "dflash-fp8-spec.json",
+      "archive_sha256": "46d4a3adcc6f41605f5b501713b2b623b69288a1ad83d69cf76fa75d32f00efe",
       "audited_samples": 32
     },
     "fp8-dapo": {
@@ -58,6 +75,7 @@
         }
       ],
       "result": "fp8-dapo.json",
+      "archive_sha256": "f900fa0436db152d765084b3691e56335a3e3d2e8bcf1017558a83936be6a696",
       "audited_samples": 512
     },
     "fp8-math500": {
@@ -70,6 +88,7 @@
         }
       ],
       "result": "fp8-math500.json",
+      "archive_sha256": "4cc53542182c778409e7aae0afc6401552b7c596cddc70debcaae1a3eb8f5236",
       "audited_samples": 500
     }
   },
@@ -100,6 +119,33 @@
         }
       ],
       "speedup": 2.7741616913857605
+    },
+    "bf16": {
+      "baseline": "dflash-bf16-base",
+      "speculative": "dflash-bf16-spec",
+      "greedy_checked": 3,
+      "greedy_different": 3,
+      "differences": [
+        {
+          "row": 3720,
+          "first_different_character": 195,
+          "baseline_sha256": "b5233a4b58320846608e6da78aaf5ee3b14e6141708f6cc38b8406263db1b09d",
+          "speculative_sha256": "515f4b97a95c28a14fc436c13e472755cc34c3602425be724d9a84803a4fc89b"
+        },
+        {
+          "row": 825,
+          "first_different_character": 384,
+          "baseline_sha256": "489deda47cb06c6204245e3409dd8a2817783df7bf9204fff45d69113137d47b",
+          "speculative_sha256": "39b6f6b7e37598ff200ea69de11cb28459d2ed920763fa727ffcd37518269070"
+        },
+        {
+          "row": 9370,
+          "first_different_character": 351,
+          "baseline_sha256": "cba0368bd366c75cfa39b7f63200361a558b4390441d3a7fc2411b1445740f43",
+          "speculative_sha256": "c719f6d889ac681b5674fe65fb941849f5cf198e2d56b5c75aa41958228feb2b"
+        }
+      ],
+      "speedup": 3.8121907130506956
     }
   }
 }

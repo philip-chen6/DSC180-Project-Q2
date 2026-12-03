@@ -44,6 +44,7 @@ def audit_run(tag, exit_code, log):
         assert counters[DRAFTS] > 0 and counters[ACCEPTED] >= 0
         assert run["mean_acceptance_length"] == 1 + counters[ACCEPTED] / counters[DRAFTS]
     record["result"] = source.name
+    record["archive_sha256"] = run["archive_sha256"]
     record["audited_samples"] = run["metrics"]["samples"]
     return record
 
@@ -60,11 +61,16 @@ def main():
         if not all(report["runs"].get(tag, {}).get("result") for tag in (base, spec)):
             continue
         baseline, speculative = (read_json(ROOT / f"{tag}.json") for tag in (base, spec))
-        compare = lambda record: {key: val for key, val in record["settings"].items() if key not in ("tag", "spec")}
-        assert compare(baseline) == compare(speculative)
+        base_settings, spec_settings = ({key: val for key, val in run["settings"].items() if key not in ("tag", "spec")}
+                                        for run in (baseline, speculative))
+        assert base_settings == spec_settings and baseline["model"] == speculative["model"]
         assert baseline["selected_rows"] == speculative["selected_rows"]
         greedy_base, greedy_spec = (read_json(LOCAL / f"{tag}-greedy.json") for tag in (base, spec))
         assert len(greedy_base) == len(greedy_spec) == 3
+        for run, strings in ((baseline, greedy_base), (speculative, greedy_spec)):
+            assert [item["row"] for item in run["greedy"]] == run["selected_rows"][:3]
+            assert [item["text_sha256"] for item in run["greedy"]] == [hashlib.sha256(text.encode()).hexdigest()
+                                                                    for text in strings]
         differences = []
         for metadata, one, two in zip(baseline["greedy"], greedy_base, greedy_spec, strict=True):
             if one != two:
