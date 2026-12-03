@@ -96,10 +96,10 @@ def problem_fields(dataset, row):
     return question, answer
 
 
-def scan_dataset(key, repo):
+def scan_dataset(key, repo, revision=None):
     import pyarrow.parquet as pq
 
-    info = HfApi().dataset_info(repo, files_metadata=True)
+    info = HfApi().dataset_info(repo, revision=revision, files_metadata=True)
     paths = sorted(f.rfilename for f in info.siblings if f.rfilename.endswith((".parquet", ".jsonl")))
     if not paths:
         raise ValueError(f"No Parquet or JSON Lines files in the pinned {repo} tree")
@@ -162,7 +162,7 @@ def data(rescan):
         if key not in rescan and "rows" in previous and (LOCAL / f"{key}-questions.json").exists():
             continue
         try:
-            report["datasets"][key] = scan_dataset(key, repo)
+            report["datasets"][key] = scan_dataset(key, repo, revision=previous.get("revision"))
             if "error" in previous:
                 report.setdefault("recovered_errors", {})[key] = previous["error"]
             result = report["datasets"][key]

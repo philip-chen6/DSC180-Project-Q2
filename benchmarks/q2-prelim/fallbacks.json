@@ -1,0 +1,36 @@
+{
+  "dflash_bringup_started": "2026-12-03T00:59:12-08:00",
+  "deadline": "2026-12-03T02:59:12-08:00",
+  "sglang": {
+    "version": "1.0.0",
+    "torch": "2.14.1",
+    "transformers": "5.19.0",
+    "flashinfer": "0.7.4",
+    "venv": "/home/philip/venvs/dsc180a-q2-sglang",
+    "install_exit_code": 0,
+    "speculative_exit_code": 1,
+    "attempts": [
+      {
+        "sha256": "3ce545fba160b4024ce51b203d670489714a218ce6c150773cdebe01ab99adbd",
+        "error": "huggingface_hub.errors.IncompleteSnapshotError: The cached snapshot for 'z-lab/Qwen3.5-4B-DFlash' (revision '9a1996ccf887b79ab3af4fcbf8c1d1f4b5658bcf', commit 9a1996ccf887b79ab3af4fcbf8c1d1f4b5658bcf) is incomplete: 4 file(s) are missing (.gitattributes, README.md, assets/dflash_system.png, ... (1 more)). Outgoing traffic is disabled ('local_files_only=True'). Re-run the download with network access to complete the snapshot.",
+        "log": "sglang-cache-preflight.log"
+      },
+      {
+        "sha256": "c95e2689ac55375e38856247af4afe2b106896c05f09d6af8dc51edb6f8b4512",
+        "error": "TypeError: Unexpected keyword argument 'mamba_scheduler_strategy'",
+        "log": "sglang-argument-preflight.log"
+      },
+      {
+        "sha256": "a4dd26eaebc4cb8ad6599e4a2e816d40b1446f4d5a51f1a0a7e6ad48dfbae29e",
+        "error": "FileNotFoundError: [Errno 2] No such file or directory: 'ninja'",
+        "log": "sglang-ninja-preflight.log"
+      },
+      {
+        "sha256": "3eb36ae3731ef5f381692b5da4955369d80c659c21ffcaf8880c67b9c7bd7b21",
+        "error": "RuntimeError: Hybrid (mamba/linear-attention) state cache is too small to serve any requests. max_mamba_cache_size=4, mamba_ratio=5, resulting max_num_reqs=0. Try: (1) reduce --max-running-requests, (2) increase --mem-fraction-static, or (3) use GPUs with more memory.",
+        "log": "sglang-spec.log"
+      }
+    ],
+    "sampled_completions": 0
+  }
+}

@@ -22,6 +22,7 @@ only, with non-thinking chat formatting and no policy updates.
 | BF16 base policy, matched DAPO subset | [Same 16 problems × 8 samples](bf16-dapo.json) | Accuracy 57/128 (44.53%), mixed 5/16 (31.25%). Length median/mean/p90/p95/max 4,096 / 3,158.78 / 4,096 / 4,096 / 4,096 tokens. Cap hits 73/128 (57.03%). Peak 11,839 MiB, configured cap 16 sequences, vLLM reports 1.81× at 5,120 context tokens. 187.18 tok/s over 2,160.07 s. |
 | FP8 DFlash, vLLM | [Baseline](dflash-fp8-base.json) and [DFlash](dflash-fp8-spec.json) on the same 32 DAPO problems | 102.41 → 284.11 tok/s, 2.774×. Mean acceptance length 4.56 tokens, 79,046 accepted of 155,393 proposals in 22,199 verification steps. Peak 10,588 → 10,598 MiB. Greedy gate failed with 3/3 different strings. |
 | BF16 DFlash, vLLM | [Baseline](dflash-bf16-base.json) and [DFlash](dflash-bf16-spec.json) on the same 32 DAPO problems | 36.49 → 139.11 tok/s, 3.812×. Mean acceptance length 4.60 tokens, 82,227 accepted of 159,810 proposals in 22,830 verification steps. Peak 11,778 → 11,948 MiB. Greedy gate failed with 3/3 different strings. |
+| SGLang DFlash fallback | [SGLang 1.0.0, PyTorch 2.14.1](fallbacks.json). Same pinned pair, FP8 target, 0.82 static memory fraction, request cap 8. | Exit 1 during scheduler startup. The hybrid state cache reported `max_mamba_cache_size=4`, `mamba_ratio=5`, and `max_num_reqs=0`. No timing or greedy result. |
 | Public GRPO sequence | [`TIE-Pilot/qwen3-4b-grpo-dapo-ckpts`](https://huggingface.co/TIE-Pilot/qwen3-4b-grpo-dapo-ckpts) | 25 Qwen3-4B checkpoints including the final one. DAPO-Math, steps 10–250, every 10 steps. |
 | Public GSPO sequence | [`L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps`](https://huggingface.co/L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps) | 54 step branches including the final one. Qwen3-4B-Base with thinking enabled, DAPO-Math-17K, steps 10–540, every 10 steps. |
 | Public agentic GRPO sequence | [`amphora/rlmath-agentic-grpo-checkpoints`](https://huggingface.co/amphora/rlmath-agentic-grpo-checkpoints) | 2 Qwen3.5-4B checkpoints in the current tree, steps 20 and 40. The card describes rlmath construction and optimization tasks. It gives no exact training split for these files. |
@@ -95,7 +96,9 @@ step. The separate, untimed greedy gate compares three full completion strings.
 [Audit](gpu-audit.json) records measured concurrency, archive and log hashes,
 and the first differing character in each failed greedy pair.
 
-The released vLLM build loaded the published drafter directly. The optimized
+The [released vLLM DFlash path](https://docs.vllm.ai/en/v0.32.0/features/speculative_decoding/)
+loaded the published drafter directly. The [DFlash project](https://github.com/z-lab/dflash)
+lists supported released backends. The optimized
 FP8 timings used the 0.85 memory budget. The BF16 pair used eager execution
 and a 0.88 budget so the target and drafter could share the device. Compare
 performance within each matched pair. The baseline and speculative greedy
@@ -112,3 +115,10 @@ document performance while exact output equivalence remains open.
 - `RuntimeError: No public safetensors found for qwen3.5-4b/rlmath_q35_4b_kt_v1`
   came from following the Amphora card's older path. The lookup now counts
   actual safetensors in the pinned file tree.
+- SGLang's first preflight raised `IncompleteSnapshotError` because the pinned
+  cache had only inference files. The loader now uses the pinned config path.
+  SGLang 1.0 then rejected `mamba_scheduler_strategy`, which became
+  `mamba_radix_cache_strategy`, and reported `FileNotFoundError: [Errno 2]
+  No such file or directory: 'ninja'`. The venv-local executable fixed that
+  prerequisite. With both models loaded, scheduler initialization failed on
+  the hybrid state cache. [Exact errors and log hashes](fallbacks.json)
