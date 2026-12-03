@@ -47,6 +47,11 @@ def load_run(log):
     if "metrics" in run:
         assert summarize_samples(groups, run["settings"]["cap"]) == run["metrics"]
         assert run["metrics"]["generated_tokens"] / run["generation_seconds"] == run["tokens_per_second"]
+        texts = [sample["text"] for group in groups for sample in group["samples"]]
+        run["thinking_tags"] = {
+            "outputs_with_opening_tag": sum(bool(re.search(r"<think\s*>", text, re.I)) for text in texts),
+            "outputs_with_closing_tag": sum(bool(re.search(r"</think\s*>", text, re.I)) for text in texts),
+        }
         if "first_16" in run:
             assert summarize_samples(groups[:16], run["settings"]["cap"]) == run["first_16"]
     return run
