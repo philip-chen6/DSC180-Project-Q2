@@ -1,0 +1,86 @@
+{
+  "repo": "TIE-Pilot/qwen3-4b-grpo-dapo-ckpts",
+  "revision": "5db82f225ad535126ab063e3117310d48e6d943c",
+  "starting_model": "Qwen/Qwen3-4B",
+  "training_dataset": "DAPO-Math",
+  "max_prompt_tokens": 1024,
+  "max_response_tokens": 4096,
+  "training_thinking_mode": null,
+  "training_thinking_note": "The card does not specify the rollout enable_thinking value. The exported template adds a closed empty thinking block only when enable_thinking is explicitly false. This establishes the template default, not how verl called it during training.",
+  "run_configs_found": [],
+  "card_training_setup": "Trained with [verl](https://github.com/volcengine/verl), full-parameter FSDP, vLLM rollouts.\n\n| | |\n|---|---|\n| Base model | `Qwen/Qwen3-4B` |\n| Algorithm | GRPO (`adv_estimator=grpo`) |\n| Dataset | DAPO-Math |\n| KL | `use_kl_in_reward=False`, `use_kl_loss=True`, `kl_loss_coef=0.001`, `low_var_kl` |\n| Learning rate | 1e-6 |\n| Train batch / mini-batch | 64 / 32 (16 / 8 per GPU \u00d7 4 GPUs) |\n| Rollouts per prompt | 8, temperature 0.9 |\n| Max prompt / response | 1024 / 4096 tokens |\n| Epochs | 8 |\n| Save frequency | every 10 steps |\n| Precision | bfloat16 weights |\n\nCheckpoints were reconstructed from verl's sharded FSDP output with\n`verl.model_merger merge --backend fsdp`.",
+  "checkpoint_configs": [
+    {
+      "step": 10,
+      "architecture": [
+        "Qwen3ForCausalLM"
+      ],
+      "name_or_path": null,
+      "generation_config": {
+        "bos_token_id": 151643,
+        "do_sample": true,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "pad_token_id": 151643,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95,
+        "transformers_version": "4.57.1"
+      },
+      "template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "template_lines_with_enable_thinking": [
+        "{%- if enable_thinking is defined and enable_thinking is false %}"
+      ]
+    },
+    {
+      "step": 130,
+      "architecture": [
+        "Qwen3ForCausalLM"
+      ],
+      "name_or_path": null,
+      "generation_config": {
+        "bos_token_id": 151643,
+        "do_sample": true,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "pad_token_id": 151643,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95,
+        "transformers_version": "4.57.1"
+      },
+      "template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "template_lines_with_enable_thinking": [
+        "{%- if enable_thinking is defined and enable_thinking is false %}"
+      ]
+    },
+    {
+      "step": 250,
+      "architecture": [
+        "Qwen3ForCausalLM"
+      ],
+      "name_or_path": null,
+      "generation_config": {
+        "bos_token_id": 151643,
+        "do_sample": true,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "pad_token_id": 151643,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95,
+        "transformers_version": "4.57.1"
+      },
+      "template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "template_lines_with_enable_thinking": [
+        "{%- if enable_thinking is defined and enable_thinking is false %}"
+      ]
+    }
+  ]
+}

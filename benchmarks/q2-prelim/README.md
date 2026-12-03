@@ -140,3 +140,15 @@ Both vLLM DFlash profiles accelerated serial decoding and failed the exact
 greedy gate. Establish a matched correctness control before interpreting
 acceptance changes across RL checkpoints. The public TIE-Pilot series permits
 that next test with the non-thinking Qwen3-4B pair before training a new policy.
+
+## NVFP4 follow-up
+
+Runs use the existing Q2 vLLM 0.32.0 environment on the RTX 5070. They
+reuse the original DAPO prompt order and per-row seed. Published NVFP4
+target revisions are in [the model manifest](followup-models.json). The
+original BF16 tokenizer and chat template render each matched pair.
+
+| Check | Workload or source | Result |
+| --- | --- | --- |
+| Original thinking setting | [Original DAPO archive audit](followup-original-thinking.json) | The call used `enable_thinking=False`. The rendered assistant prefix contained an empty thinking block. Literal thinking tags appeared in 2/512 outputs and in 1/311 capped outputs. 11/311 capped outputs contained a boxed-answer marker. [Three raw capped examples](followup-original-capped.json). |
+| TIE-Pilot GRPO checkpoint provenance | [Pinned card and export configs](followup-tie-pilot.json) | The starting policy was `Qwen/Qwen3-4B`. Training used DAPO-Math and capped responses at 4,096 tokens. The publisher gives no rollout thinking flag. The exported templates use the thinking-capable default and permit explicitly disabling it. |
