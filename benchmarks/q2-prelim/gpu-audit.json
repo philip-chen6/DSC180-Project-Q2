@@ -12,6 +12,18 @@
       "result": "bf16-dapo.json",
       "audited_samples": 128
     },
+    "dflash-fp8-spec": {
+      "exit_code": 0,
+      "log_sha256": "c6d8cc468314b37fd7f32660806d654e8f8b66ca3322f44659b3438e760a3e0e",
+      "reported_concurrency": [
+        {
+          "context_tokens": 4608,
+          "sequences": 3.62
+        }
+      ],
+      "result": "dflash-fp8-spec.json",
+      "audited_samples": 32
+    },
     "fp8-dapo": {
       "exit_code": 0,
       "log_sha256": "106582f0d8e6c154bd0e3431f94896c5fc934ca505e6a1ec50dbd9e6e25b0925",
