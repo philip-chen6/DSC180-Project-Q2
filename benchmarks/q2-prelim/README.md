@@ -20,6 +20,7 @@ only, with non-thinking chat formatting and no policy updates.
 | FP8 base policy, matched DAPO subset | [First 16 of the same FP8 groups](fp8-dapo.json) | Accuracy 52/128 (40.63%), mixed 6/16 (37.50%). Length median/mean/p90/p95/max 4,096 / 3,259.25 / 4,096 / 4,096 / 4,096. Cap hits 81/128 (63.28%). |
 | FP8 base policy, MATH-500 | [500 problems × 1 sample](fp8-math500.json) | Accuracy 423/500 (84.60%). Length median/mean/p90/p95/max 904.5 / 1,469.29 / 4,096 / 4,096 / 4,096 tokens. Cap hits 74/500 (14.80%). Peak 12,098 MiB, configured cap 16 sequences, vLLM reports 18.75× at 5,120 context tokens. 776.10 tok/s over 946.59 s. |
 | BF16 base policy, matched DAPO subset | [Same 16 problems × 8 samples](bf16-dapo.json) | Accuracy 57/128 (44.53%), mixed 5/16 (31.25%). Length median/mean/p90/p95/max 4,096 / 3,158.78 / 4,096 / 4,096 / 4,096 tokens. Cap hits 73/128 (57.03%). Peak 11,839 MiB, configured cap 16 sequences, vLLM reports 1.81× at 5,120 context tokens. 187.18 tok/s over 2,160.07 s. |
+| FP8 DFlash, vLLM | [Baseline](dflash-fp8-base.json) and [DFlash](dflash-fp8-spec.json) on the same 32 DAPO problems | 102.41 → 284.11 tok/s, 2.774×. Mean acceptance length 4.56 tokens, 79,046 accepted of 155,393 proposals in 22,199 verification steps. Peak 10,588 → 10,598 MiB. Greedy gate failed with 3/3 different strings. |
 | Public GRPO sequence | [`TIE-Pilot/qwen3-4b-grpo-dapo-ckpts`](https://huggingface.co/TIE-Pilot/qwen3-4b-grpo-dapo-ckpts) | 25 Qwen3-4B checkpoints including the final one. DAPO-Math, steps 10–250, every 10 steps. |
 | Public GSPO sequence | [`L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps`](https://huggingface.co/L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps) | 54 step branches including the final one. Qwen3-4B-Base with thinking enabled, DAPO-Math-17K, steps 10–540, every 10 steps. |
 | Public agentic GRPO sequence | [`amphora/rlmath-agentic-grpo-checkpoints`](https://huggingface.co/amphora/rlmath-agentic-grpo-checkpoints) | 2 Qwen3.5-4B checkpoints in the current tree, steps 20 and 40. The card describes rlmath construction and optimization tasks. It gives no exact training split for these files. |
@@ -62,6 +63,9 @@ python benchmarks/q2-prelim/lookups.py
 bash benchmarks/q2-prelim/run.sh fp8-dapo dapo --problems 64 --samples 8
 bash benchmarks/q2-prelim/run.sh fp8-math500 math500 --problems 500
 bash benchmarks/q2-prelim/run.sh bf16-dapo dapo --problems 16 --samples 8 --precision bf16
+bash benchmarks/q2-prelim/run.sh dflash-fp8-spec dapo --problems 32 --max-seqs 1 --max-batched-tokens 512 --wave 1 --context 4608 --spec --greedy
+bash benchmarks/q2-prelim/run.sh dflash-fp8-base dapo --problems 32 --max-seqs 1 --max-batched-tokens 512 --wave 1 --context 4608 --greedy
+python benchmarks/q2-prelim/audit.py
 ```
 
 [Model manifest](models.json) records exact weight-file bytes from Hub metadata.
@@ -69,3 +73,21 @@ bash benchmarks/q2-prelim/run.sh bf16-dapo dapo --problems 16 --samples 8 --prec
 files and branches. The TIE-Pilot trajectory is the closest match for a first
 frozen-drafter experiment on DAPO. The Qwen3.5 sequences differ in workload or
 have less complete training provenance.
+
+## Inference measurement
+
+The base-policy runs use temperature 1.0, top-p 1.0, a 4,096-token output cap,
+5,120-token context, and a 0.85 memory budget. vLLM startup reports its cache
+capacity at full context separately from the configured scheduler cap. The
+first FP8 run compiled graphs. Later starts reused the compile cache, so
+peak device memory and startup capacity can vary across runs. Peak device
+memory comes from NVML samples and includes the display workload. Throughput
+uses returned output tokens over generation wall time after an excluded warmup.
+
+DFlash timings use serial requests, seven proposals per verification step,
+and 4,608-token context. Separate baseline and DFlash engines use the same
+prompt order and sampling settings within each comparison. Mean acceptance
+length counts one target token plus accepted draft tokens per verification
+step. The separate, untimed greedy gate compares three full completion strings.
+[Audit](gpu-audit.json) records measured concurrency, archive and log hashes,
+and the first differing character in each failed greedy pair.
