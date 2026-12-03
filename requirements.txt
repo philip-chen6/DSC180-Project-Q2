@@ -1,0 +1,15 @@
+# Isolated RTX 5070 inference and data-audit environment.
+-c requirements-gpu-lock.txt
+
+torch==2.13.0
+vllm==0.32.0
+cuda-toolkit[nvcc,cccl]==13.0.3.0
+ninja==1.13.2
+transformers==5.19.0
+datasets==4.7.0
+huggingface-hub==1.33.0
+pyarrow==26.0.1
+numpy==2.3.5
+math-verify==0.9.0
+antlr4-python3-runtime==4.13.2
+nvidia-ml-py==13.615.71

@@ -51,8 +51,8 @@ responses by all generated responses.
 
 ## Reproduction
 
-Run from the project root in WSL. Prepare an independent environment using the
-root README's pinned stack and install `math-verify==0.9.0` there. This study
+Run from the project root in WSL. The [Q2 environment setup](../../README.md)
+installs the pinned GPU stack and Math-Verify. This study
 used an independent copy of the known vLLM wheel environment and ran `pip check`
 after installing Math-Verify. Activation and console entry points resolve to
 the Q2 environment. The benchmark launches isolated local vLLM engines through
@@ -60,7 +60,7 @@ the offline API. The model metadata lookup only downloads the primary target
 and draft weights. Choose fallbacks explicitly if needed.
 
 ```bash
-source /home/philip/venvs/dsc180a-q2/bin/activate
+source "${Q2_VENV:-$HOME/venvs/dsc180a-q2}/bin/activate"
 python benchmarks/q2-prelim/prepare.py data
 python benchmarks/q2-prelim/prepare.py models --download target draft
 python benchmarks/q2-prelim/lookups.py
