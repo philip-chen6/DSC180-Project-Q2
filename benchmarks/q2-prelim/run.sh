@@ -10,7 +10,7 @@ tag="$1"
 shift
 set +e
 flock --nonblock benchmarks/q2-prelim/local/gpu.lock \
-    python -u benchmarks/q2-prelim/measure.py "$@" 2>&1 | tee "benchmarks/q2-prelim/local/$tag.log"
+    python -u benchmarks/q2-prelim/measure.py "$tag" "$@" 2>&1 | tee "benchmarks/q2-prelim/local/$tag.log"
 status=${PIPESTATUS[0]}
 printf '%s\n' "$status" > "benchmarks/q2-prelim/local/$tag.exit"
 exit "$status"

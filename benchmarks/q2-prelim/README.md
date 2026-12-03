@@ -1,0 +1,63 @@
+# Quarter 2 preliminary checks
+
+These checks measure inference feasibility for the proposal on one RTX 5070.
+The intended training setup is BF16 on NRP. The local policy runs use inference
+only, with non-thinking chat formatting and no policy updates.
+
+| Check | Source or workload | Measured result or documented finding |
+| --- | --- | --- |
+| DAPO-Math-17K training | [`BytedTsinghua-SIA/DAPO-Math-17k`](https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k/tree/65877096c24ffa7abc4e4fa5edb95cf3413a5674) · `65877096c24ffa7abc4e4fa5edb95cf3413a5674` | 1,791,700 rows, 17,188 unique problem texts. Math-Verify parsed 1,791,700/1,791,700 (100%). |
+| AIME 2024 evaluation | [`HuggingFaceH4/aime_2024`](https://huggingface.co/datasets/HuggingFaceH4/aime_2024/tree/2fe88a2f1091d5048c0f36abc874fb997b3dd99a) · `2fe88a2f1091d5048c0f36abc874fb997b3dd99a` | 30 rows, 30/30 parsed (100%). |
+| AIME 2025 evaluation | [`MathArena/aime_2025`](https://huggingface.co/datasets/MathArena/aime_2025/tree/c94da77eb22bbd6439e62a323bec18493a421302) · `c94da77eb22bbd6439e62a323bec18493a421302` | 30 rows, 30/30 parsed (100%). |
+| MATH-500 evaluation | [`HuggingFaceH4/MATH-500`](https://huggingface.co/datasets/HuggingFaceH4/MATH-500/tree/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be) · `6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be` | 500 rows, 500/500 parsed (100%). |
+| DAPO duplicate labels | Official Parquet, first occurrence of each normalized problem | 12 problem texts had differing reference strings across repeats. 1,200 rows differed from the first reference for their text, and 0 of the 64 selected problems were affected. |
+| Primary target weights | [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a) · `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` | 9,319,828,096 bytes of safetensors on disk, including the vision tower. |
+| Primary drafter weights | [`z-lab/Qwen3.5-4B-DFlash`](https://huggingface.co/z-lab/Qwen3.5-4B-DFlash/tree/9a1996ccf887b79ab3af4fcbf8c1d1f4b5658bcf) · `9a1996ccf887b79ab3af4fcbf8c1d1f4b5658bcf` | 1,268,859,081 bytes of safetensors. |
+| Fallback target weights | [`Qwen/Qwen3-4B`](https://huggingface.co/Qwen/Qwen3-4B/tree/1cfa9a7208912126459214e8b04321603b3df60c) · `1cfa9a7208912126459214e8b04321603b3df60c` | 8,044,982,000 bytes of safetensors. |
+| Fallback drafter weights | [`z-lab/Qwen3-4B-DFlash-b16`](https://huggingface.co/z-lab/Qwen3-4B-DFlash-b16/tree/b74e3a329c4d963783143b1e970d95b002be72bd) · `b74e3a329c4d963783143b1e970d95b002be72bd` | 1,074,860,568 bytes of safetensors. The [model card](https://huggingface.co/z-lab/Qwen3-4B-DFlash-b16) specifies thinking disabled. |
+| Local hardware and software | [Environment capture](environment.json) | RTX 5070 with 12,227 MiB visible, compute capability 12.0, NVIDIA driver 621.01. Ubuntu 24.04.5 under WSL2, Python 3.12.3, PyTorch 2.13.0 (CUDA 13.0), vLLM 0.32.0, Transformers 5.19.0, Datasets 4.7.0, Math-Verify 0.9.0. |
+| Public GRPO sequence | [`TIE-Pilot/qwen3-4b-grpo-dapo-ckpts`](https://huggingface.co/TIE-Pilot/qwen3-4b-grpo-dapo-ckpts) | 25 Qwen3-4B checkpoints including the final one. DAPO-Math, steps 10–250, every 10 steps. |
+| Public GSPO sequence | [`L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps`](https://huggingface.co/L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps) | 54 step branches including the final one. Qwen3-4B-Base with thinking enabled, DAPO-Math-17K, steps 10–540, every 10 steps. |
+| Public agentic GRPO sequence | [`amphora/rlmath-agentic-grpo-checkpoints`](https://huggingface.co/amphora/rlmath-agentic-grpo-checkpoints) | 2 Qwen3.5-4B checkpoints in the current tree, steps 20 and 40. The card describes rlmath construction and optimization tasks. It gives no exact training split for these files. |
+| Public CISPO sequence | [`qcz/rlcr-readout-qwen3.5-4b-math-rlvr`](https://huggingface.co/qcz/rlcr-readout-qwen3.5-4b-math-rlvr) | 5 Qwen3.5-4B checkpoints, at iterations 20, 40, 60, 80 and 100. The card describes math RLVR with answer-and-confidence prompts and leaves the training dataset unnamed. |
+| NeMo DFlash training | [NeMo AutoModel v0.7 recipe](https://docs.nvidia.com/nemo/automodel/v0.7/recipes-e2e-examples/dflash-speculative-decoding) | Supports dense and MoE Qwen3/Qwen3.5 and text draft training against supported multimodal variants. The Qwen3-8B example launches 2 local processes. The recipe describes dedicated GPU FlexAttention and an SDPA fallback, and provides no GPU SKU or minimum VRAM. |
+
+## Data selection and scoring
+
+DAPO counts use the author's published Parquet. We strip its fixed answer
+instructions and normalize whitespace to count unique texts. We sample uniformly
+from those texts with seed 42 and retain the first source row for each chosen
+problem. The same first 16 chosen problems feed the matched FP8 and BF16
+comparison. The first 32 feed the DFlash timing. [Data audit](data.json)
+records exact revisions, schemas, row indices, fingerprints, reference parse
+counts, and examples of conflicting duplicate labels. No reference parse
+failures were observed. AIME is reserved for evaluation.
+
+Math-Verify parses the provided references as LaTeX or expressions, with
+string fallback disabled. Policy outputs use `enable_thinking=False` and a
+boxed final-answer instruction. The scorer requires a boxed answer, then uses
+Math-Verify symbolic agreement. A mixed group has both a correct and an
+incorrect response among its eight completions. Accuracy divides correct
+responses by all generated responses.
+
+## Reproduction
+
+Run from the project root in WSL. Prepare an independent environment using the
+root README's pinned stack and install `math-verify==0.9.0` there. This study
+used an independent copy of the known vLLM wheel environment and ran `pip check`
+after installing Math-Verify. The benchmark launches isolated local vLLM engines
+through the offline API. The model metadata lookup only downloads the primary
+target and draft weights. Choose fallbacks explicitly if needed.
+
+```bash
+source /home/philip/venvs/dsc180a-q2/bin/activate
+python benchmarks/q2-prelim/prepare.py data
+python benchmarks/q2-prelim/prepare.py models --download target draft
+python benchmarks/q2-prelim/lookups.py
+```
+
+[Model manifest](models.json) records exact weight-file bytes from Hub metadata.
+[Lookup manifest](lookups.json) pins the checkpoint sequences as verified from
+files and branches. The TIE-Pilot trajectory is the closest match for a first
+frozen-drafter experiment on DAPO. The Qwen3.5 sequences differ in workload or
+have less complete training provenance.

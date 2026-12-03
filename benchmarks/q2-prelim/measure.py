@@ -111,6 +111,7 @@ def generate(engine, prompts, rows, args):
 def run(args, memory):
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
+    from vllm.inputs import TokensPrompt
 
     models = read_json(ROOT / "models.json")
     model = models["target"]
@@ -118,10 +119,12 @@ def run(args, memory):
     if len(rows) != args.problems:
         raise ValueError(f"Requested {args.problems} problems and loaded {len(rows)}")
     tokenizer = AutoTokenizer.from_pretrained(model["repo"], revision=model["revision"])
-    prompts = [tokenizer.apply_chat_template(
+    text = [tokenizer.apply_chat_template(
         [{"role": "user", "content": row["problem"] + "\n\nPut the final answer in \\boxed{}."}],
         tokenize=False, add_generation_prompt=True, enable_thinking=False) for row in rows]
-    longest = max(len(ids) for ids in tokenizer(prompts, add_special_tokens=False)["input_ids"])
+    token_ids = tokenizer(text, add_special_tokens=False)["input_ids"]
+    longest = max(map(len, token_ids))
+    prompts = [TokensPrompt(prompt_token_ids=ids) for ids in token_ids]
     if longest + args.max_tokens > args.context:
         raise ValueError(f"Prompt length {longest} plus budget {args.max_tokens} exceeds context {args.context}")
 

@@ -1,0 +1,19 @@
+{
+  "os": "Ubuntu 24.04.5 LTS",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "python": "3.12.3",
+  "venv": "/home/philip/venvs/dsc180a-q2",
+  "cuda_from_torch": "13.0",
+  "gpu_total_bytes": 12820938752,
+  "packages": {
+    "torch": "2.13.0",
+    "vllm": "0.32.0",
+    "transformers": "5.19.0",
+    "datasets": "4.7.0",
+    "math-verify": "0.9.0",
+    "latex2sympy2_extended": "1.11.0",
+    "antlr4-python3-runtime": "4.13.2",
+    "cuda-python": "13.5.0"
+  },
+  "nvidia_smi": "Wed Dec  2 23:35:38 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 620.67.01              KMD Version: 621.01        CUDA UMD Version: 13.5     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5070        On  |   00000000:01:00.0 Off |                  N/A |\n|  0%   40C    P8              6W /  250W |     827MiB /  12227MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A              26      G   /Xwayland                             N/A      |\n+-----------------------------------------------------------------------------------------+\n"
+}
