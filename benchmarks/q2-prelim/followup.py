@@ -206,8 +206,21 @@ def compare(base, spec, name):
     for key in ("target", "batch_invariant", "selected_rows", "tokenizer"):
         if reports[0][key] != reports[1][key]:
             raise ValueError(f"Greedy pair has unmatched {key}")
-    cohorts = [[json.loads(line) for line in (OUTPUT / f"{tag}-outputs.jsonl").read_text(encoding="utf-8").splitlines()]
-               for tag in (base, spec)]
+    settings = [{key: value for key, value in report["settings"].items() if key not in ("tag", "spec")}
+                for report in reports]
+    if settings[0] != settings[1] or settings[0]["mode"] != "greedy":
+        raise ValueError("Greedy pair needs identical greedy sampling and engine settings")
+    if reports[0]["settings"]["spec"] or not reports[1]["settings"]["spec"]:
+        raise ValueError("Greedy pair needs a baseline followed by a speculative run")
+    cohorts = []
+    for tag, report in zip((base, spec), reports, strict=True):
+        archive = (OUTPUT / f"{tag}-outputs.jsonl").read_bytes()
+        if hashlib.sha256(archive).hexdigest() != report["raw_sha256"]:
+            raise ValueError(f"Archive checksum differs from the saved summary for {tag}")
+        cohort = [json.loads(line) for line in archive.splitlines()]
+        if [group["row"] for group in cohort] != report["selected_rows"]:
+            raise ValueError(f"Archive rows differ from the saved summary for {tag}")
+        cohorts.append(cohort)
     differences = []
     for first, second in zip(*cohorts, strict=True):
         row = first["row"]
