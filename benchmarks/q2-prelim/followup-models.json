@@ -1,0 +1,19 @@
+{
+  "qwen35": {
+    "repo": "axteam/Qwen3.5-4B-NVFP4",
+    "revision": "8fc924c561a9f3334cd65abc5444112c9afcbd61",
+    "weight_files": {
+      "model.safetensors": 5400790080,
+      "model_mtp.safetensors": 241200704
+    },
+    "base": "Qwen/Qwen3.5-4B"
+  },
+  "qwen3": {
+    "repo": "kaitchup/Qwen3-4B-NVFP4",
+    "revision": "1df44daf31b18031c75f147877b661a4f34bfb7e",
+    "weight_files": {
+      "model.safetensors": 3600091264
+    },
+    "base": "Qwen/Qwen3-4B"
+  }
+}

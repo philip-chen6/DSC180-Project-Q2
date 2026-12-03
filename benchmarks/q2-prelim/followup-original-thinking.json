@@ -1,0 +1,32 @@
+{
+  "source_archive_sha256": "f900fa0436db152d765084b3691e56335a3e3d2e8bcf1017558a83936be6a696",
+  "tokenizer": "Qwen/Qwen3.5-4B",
+  "tokenizer_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "chat_template_call": "tokenizer.apply_chat_template(\n    [{\"role\": \"user\", \"content\": row[\"problem\"] + \"\\n\\nPut the final answer in \\\\boxed{}.\"}],\n    tokenize=False, add_generation_prompt=True, enable_thinking=False)",
+  "enable_thinking": false,
+  "template_suffix_non_thinking": "er.\n\nPut the final answer in \\boxed{}.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "template_suffix_thinking": "y your answer.\n\nPut the final answer in \\boxed{}.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+  "tag_token_ids": {
+    "<think>": [
+      248068
+    ],
+    "</think>": [
+      248069
+    ]
+  },
+  "tag_ids_marked_special": {
+    "<think>": [
+      false
+    ],
+    "</think>": [
+      false
+    ]
+  },
+  "archived_outputs": 512,
+  "outputs_with_literal_thinking_tag": 2,
+  "cap": 4096,
+  "capped_outputs": 311,
+  "capped_with_literal_thinking_tag": 1,
+  "capped_with_box_marker": 11,
+  "raw_examples": "followup-original-capped.json"
+}
