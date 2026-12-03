@@ -1,0 +1,41 @@
+{
+  "target": {
+    "repo": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "weight_bytes": 9319828096,
+    "weight_files": {
+      "model.safetensors-00001-of-00002.safetensors": 5329398688,
+      "model.safetensors-00002-of-00002.safetensors": 3990429408
+    },
+    "safetensors_parameters": 4659865088
+  },
+  "draft": {
+    "repo": "z-lab/Qwen3.5-4B-DFlash",
+    "revision": "9a1996ccf887b79ab3af4fcbf8c1d1f4b5658bcf",
+    "weight_bytes": 1268859081,
+    "weight_files": {
+      "model.safetensors": 1268859081
+    },
+    "safetensors_parameters": 634425856
+  },
+  "fallback_target": {
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "weight_bytes": 8044982000,
+    "weight_files": {
+      "model-00001-of-00003.safetensors": 3957900840,
+      "model-00002-of-00003.safetensors": 3987450520,
+      "model-00003-of-00003.safetensors": 99630640
+    },
+    "safetensors_parameters": 4022468096
+  },
+  "fallback_draft": {
+    "repo": "z-lab/Qwen3-4B-DFlash-b16",
+    "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+    "weight_bytes": 1074860568,
+    "weight_files": {
+      "model.safetensors": 1074860568
+    },
+    "safetensors_parameters": 537427200
+  }
+}
