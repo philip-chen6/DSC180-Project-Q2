@@ -1,0 +1,130 @@
+{
+  "settings": {
+    "tag": "dflash-bf16-spec",
+    "dataset": "dapo",
+    "problems": 32,
+    "samples": 1,
+    "precision": "bf16",
+    "max_tokens": 4096,
+    "temperature": 1.0,
+    "context": 4608,
+    "utilization": 0.88,
+    "max_seqs": 1,
+    "max_batched_tokens": 512,
+    "wave": 1,
+    "spec": true,
+    "spec_tokens": 7,
+    "greedy": true,
+    "eager": true
+  },
+  "model": {
+    "repo": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "weight_bytes": 9319828096,
+    "weight_files": {
+      "model.safetensors-00001-of-00002.safetensors": 5329398688,
+      "model.safetensors-00002-of-00002.safetensors": 3990429408
+    },
+    "safetensors_parameters": 4659865088
+  },
+  "speculative_config": {
+    "method": "dflash",
+    "model": "z-lab/Qwen3.5-4B-DFlash",
+    "revision": "9a1996ccf887b79ab3af4fcbf8c1d1f4b5658bcf",
+    "num_speculative_tokens": 7
+  },
+  "non_thinking": true,
+  "longest_prompt_tokens": 245,
+  "selected_rows": [
+    3720,
+    825,
+    9370,
+    8312,
+    7517,
+    4689,
+    3422,
+    2895,
+    14541,
+    1047,
+    982,
+    3127,
+    7353,
+    7870,
+    17286,
+    875,
+    6685,
+    14460,
+    7417,
+    15442,
+    9476,
+    213,
+    5389,
+    14565,
+    11635,
+    9466,
+    5243,
+    7227,
+    11513,
+    3413,
+    3095,
+    13119
+  ],
+  "metrics": {
+    "problems": 32,
+    "samples": 32,
+    "correct": 13,
+    "accuracy": 0.40625,
+    "mixed_groups": 0,
+    "mixed_group_fraction": null,
+    "length_tokens": {
+      "median": 4096.0,
+      "mean": 3282.125,
+      "p90": 4096.0,
+      "p95": 4096.0,
+      "max": 4096
+    },
+    "cap_hits": 19,
+    "cap_fraction": 0.59375,
+    "generated_tokens": 105028
+  },
+  "wall_time_s": 754.9834601250022,
+  "output_tokens_per_second": 139.11298133949924,
+  "gpu_memory": {
+    "pre_engine_bytes": 1295298560,
+    "peak_device_bytes": 12528373760
+  },
+  "counters": {
+    "vllm:spec_decode_num_drafts": 22830.0,
+    "vllm:spec_decode_num_draft_tokens": 159810.0,
+    "vllm:spec_decode_num_accepted_tokens": 82227.0
+  },
+  "mean_acceptance_length": 4.601708278580815,
+  "greedy": [
+    {
+      "row": 3720,
+      "tokens": 4096,
+      "text_sha256": "515f4b97a95c28a14fc436c13e472755cc34c3602425be724d9a84803a4fc89b"
+    },
+    {
+      "row": 825,
+      "tokens": 4096,
+      "text_sha256": "39b6f6b7e37598ff200ea69de11cb28459d2ed920763fa727ffcd37518269070"
+    },
+    {
+      "row": 9370,
+      "tokens": 1855,
+      "text_sha256": "c719f6d889ac681b5674fe65fb941849f5cf198e2d56b5c75aa41958228feb2b"
+    }
+  ],
+  "archive_sha256": "7844af2d16970b729b19b3a12624aa45ae01d73ab88ca0e3f3d1b9a8766103d2",
+  "software": {
+    "torch": "2.13.0",
+    "vllm": "0.32.0",
+    "transformers": "5.19.0",
+    "math-verify": "0.9.0",
+    "cuda-python": "13.5.0"
+  },
+  "python": "3.12.3",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "nvidia_smi": "name, driver_version, memory.total [MiB], compute_cap\nNVIDIA GeForce RTX 5070, 621.01, 12227 MiB, 12.0"
+}
