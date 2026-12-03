@@ -6,7 +6,11 @@
       "model.safetensors": 5400790080,
       "model_mtp.safetensors": 241200704
     },
-    "base": "Qwen/Qwen3.5-4B"
+    "base": "Qwen/Qwen3.5-4B",
+    "download": {
+      "transport": "Hugging Face Hub snapshot",
+      "verified_pinned_weight_sizes": true
+    }
   },
   "qwen3": {
     "repo": "kaitchup/Qwen3-4B-NVFP4",
@@ -14,6 +18,11 @@
     "weight_files": {
       "model.safetensors": 3600091264
     },
-    "base": "Qwen/Qwen3-4B"
+    "base": "Qwen/Qwen3-4B",
+    "download": {
+      "transport": "Hugging Face Hub HTTPS with HF_HUB_DISABLE_XET=1",
+      "verified_pinned_weight_sizes": true,
+      "recovered_xet_error": "RuntimeError: Task error: File reconstruction error: CAS Client Error: Format error: I/O error: error decoding response body"
+    }
   }
 }
