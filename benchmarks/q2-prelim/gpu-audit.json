@@ -1,5 +1,17 @@
 {
   "runs": {
+    "bf16-dapo": {
+      "exit_code": 0,
+      "log_sha256": "b9bd5fda2d19d04dfc0841d74da0048b380e914d562d6f7ddcca44c14d13862b",
+      "reported_concurrency": [
+        {
+          "context_tokens": 5120,
+          "sequences": 1.81
+        }
+      ],
+      "result": "bf16-dapo.json",
+      "audited_samples": 128
+    },
     "fp8-dapo": {
       "exit_code": 0,
       "log_sha256": "106582f0d8e6c154bd0e3431f94896c5fc934ca505e6a1ec50dbd9e6e25b0925",

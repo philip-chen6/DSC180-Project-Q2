@@ -19,6 +19,7 @@ only, with non-thinking chat formatting and no policy updates.
 | FP8 base policy, DAPO | [64 problems × 8 samples](fp8-dapo.json) | Accuracy 194/512 (37.89%), mixed 23/64 (35.94%). Length median/mean/p90/p95/max 4,096 / 3,187.46 / 4,096 / 4,096 / 4,096 tokens. Cap hits 311/512 (60.74%). Peak 11,062 MiB, configured cap 16 sequences, vLLM reports 15.50× at 5,120 context tokens. 1,158.58 tok/s over 1,408.60 s. |
 | FP8 base policy, matched DAPO subset | [First 16 of the same FP8 groups](fp8-dapo.json) | Accuracy 52/128 (40.63%), mixed 6/16 (37.50%). Length median/mean/p90/p95/max 4,096 / 3,259.25 / 4,096 / 4,096 / 4,096. Cap hits 81/128 (63.28%). |
 | FP8 base policy, MATH-500 | [500 problems × 1 sample](fp8-math500.json) | Accuracy 423/500 (84.60%). Length median/mean/p90/p95/max 904.5 / 1,469.29 / 4,096 / 4,096 / 4,096 tokens. Cap hits 74/500 (14.80%). Peak 12,098 MiB, configured cap 16 sequences, vLLM reports 18.75× at 5,120 context tokens. 776.10 tok/s over 946.59 s. |
+| BF16 base policy, matched DAPO subset | [Same 16 problems × 8 samples](bf16-dapo.json) | Accuracy 57/128 (44.53%), mixed 5/16 (31.25%). Length median/mean/p90/p95/max 4,096 / 3,158.78 / 4,096 / 4,096 / 4,096 tokens. Cap hits 73/128 (57.03%). Peak 11,839 MiB, configured cap 16 sequences, vLLM reports 1.81× at 5,120 context tokens. 187.18 tok/s over 2,160.07 s. |
 | Public GRPO sequence | [`TIE-Pilot/qwen3-4b-grpo-dapo-ckpts`](https://huggingface.co/TIE-Pilot/qwen3-4b-grpo-dapo-ckpts) | 25 Qwen3-4B checkpoints including the final one. DAPO-Math, steps 10–250, every 10 steps. |
 | Public GSPO sequence | [`L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps`](https://huggingface.co/L1nkee/Qwen3-4B-Base-Think-GSPO-KL0-LR1e-5-bf16-540steps) | 54 step branches including the final one. Qwen3-4B-Base with thinking enabled, DAPO-Math-17K, steps 10–540, every 10 steps. |
 | Public agentic GRPO sequence | [`amphora/rlmath-agentic-grpo-checkpoints`](https://huggingface.co/amphora/rlmath-agentic-grpo-checkpoints) | 2 Qwen3.5-4B checkpoints in the current tree, steps 20 and 40. The card describes rlmath construction and optimization tasks. It gives no exact training split for these files. |
@@ -60,6 +61,7 @@ python benchmarks/q2-prelim/prepare.py models --download target draft
 python benchmarks/q2-prelim/lookups.py
 bash benchmarks/q2-prelim/run.sh fp8-dapo dapo --problems 64 --samples 8
 bash benchmarks/q2-prelim/run.sh fp8-math500 math500 --problems 500
+bash benchmarks/q2-prelim/run.sh bf16-dapo dapo --problems 16 --samples 8 --precision bf16
 ```
 
 [Model manifest](models.json) records exact weight-file bytes from Hub metadata.

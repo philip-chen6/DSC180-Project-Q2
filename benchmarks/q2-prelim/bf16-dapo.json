@@ -1,0 +1,107 @@
+{
+  "settings": {
+    "tag": "bf16-dapo",
+    "dataset": "dapo",
+    "problems": 16,
+    "samples": 8,
+    "precision": "bf16",
+    "max_tokens": 4096,
+    "temperature": 1.0,
+    "context": 5120,
+    "utilization": 0.85,
+    "max_seqs": 16,
+    "max_batched_tokens": 4096,
+    "wave": 32,
+    "spec": false,
+    "spec_tokens": 7,
+    "greedy": false,
+    "eager": false
+  },
+  "model": {
+    "repo": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "weight_bytes": 9319828096,
+    "weight_files": {
+      "model.safetensors-00001-of-00002.safetensors": 5329398688,
+      "model.safetensors-00002-of-00002.safetensors": 3990429408
+    },
+    "safetensors_parameters": 4659865088
+  },
+  "speculative_config": null,
+  "non_thinking": true,
+  "longest_prompt_tokens": 245,
+  "selected_rows": [
+    3720,
+    825,
+    9370,
+    8312,
+    7517,
+    4689,
+    3422,
+    2895,
+    14541,
+    1047,
+    982,
+    3127,
+    7353,
+    7870,
+    17286,
+    875
+  ],
+  "metrics": {
+    "problems": 16,
+    "samples": 128,
+    "correct": 57,
+    "accuracy": 0.4453125,
+    "mixed_groups": 5,
+    "mixed_group_fraction": 0.3125,
+    "length_tokens": {
+      "median": 4096.0,
+      "mean": 3158.78125,
+      "p90": 4096.0,
+      "p95": 4096.0,
+      "max": 4096
+    },
+    "cap_hits": 73,
+    "cap_fraction": 0.5703125,
+    "generated_tokens": 404324
+  },
+  "wall_time_s": 2160.0728357209996,
+  "output_tokens_per_second": 187.1807252578327,
+  "gpu_memory": {
+    "pre_engine_bytes": 1582104576,
+    "peak_device_bytes": 12413865984
+  },
+  "counters": {},
+  "mean_acceptance_length": null,
+  "greedy": [],
+  "archive_sha256": "e94230dd46c9729adc8f8139f2af09e47f762d6667b321eab310d694597c0eaa",
+  "software": {
+    "torch": "2.13.0",
+    "vllm": "0.32.0",
+    "transformers": "5.19.0",
+    "math-verify": "0.9.0",
+    "cuda-python": "13.5.0"
+  },
+  "python": "3.12.3",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "nvidia_smi": "name, driver_version, memory.total [MiB], compute_cap\nNVIDIA GeForce RTX 5070, 621.01, 12227 MiB, 12.0",
+  "first_16_matched": {
+    "problems": 16,
+    "samples": 128,
+    "correct": 57,
+    "accuracy": 0.4453125,
+    "mixed_groups": 5,
+    "mixed_group_fraction": 0.3125,
+    "length_tokens": {
+      "median": 4096.0,
+      "mean": 3158.78125,
+      "p90": 4096.0,
+      "p95": 4096.0,
+      "max": 4096
+    },
+    "cap_hits": 73,
+    "cap_fraction": 0.5703125,
+    "generated_tokens": 404324
+  }
+}
