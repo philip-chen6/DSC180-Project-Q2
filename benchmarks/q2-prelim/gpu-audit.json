@@ -1,0 +1,17 @@
+{
+  "runs": {
+    "fp8-dapo": {
+      "exit_code": 0,
+      "log_sha256": "106582f0d8e6c154bd0e3431f94896c5fc934ca505e6a1ec50dbd9e6e25b0925",
+      "reported_concurrency": [
+        {
+          "context_tokens": 5120,
+          "sequences": 15.5
+        }
+      ],
+      "result": "fp8-dapo.json",
+      "audited_samples": 512
+    }
+  },
+  "dflash_comparisons": {}
+}
