@@ -33,15 +33,13 @@ def load_run(log):
     if not path.is_file():
         return run
 
-    archive = (OUTPUT / f"{tag}-outputs.jsonl").read_bytes()
-    groups = [json.loads(line) for line in archive.splitlines()]
-    if len(groups) < run["completed_problems"]:
+    lines = (OUTPUT / f"{tag}-outputs.jsonl").read_bytes().splitlines(keepends=True)
+    if len(lines) < run["completed_problems"]:
         raise ValueError(f"Archive for {tag} lost completed problem groups")
-    if len(groups) > run["completed_problems"]:
-        # A deadline can land after writing raw outputs and before publishing the wave summary.
-        lines = archive.splitlines(keepends=True)
-        archive = b"".join(lines[:run["completed_problems"]])
-        groups = groups[:run["completed_problems"]]
+    # The next wave may already be writing when exporting an in-progress or timed-out run.
+    lines = lines[:run["completed_problems"]]
+    archive = b"".join(lines)
+    groups = [json.loads(line) for line in lines]
     if hashlib.sha256(archive).hexdigest() != run["raw_sha256"]:
         raise ValueError(f"Archive checksum differs from the saved summary for {tag}")
     assert [group["row"] for group in groups] == run["selected_rows"]
@@ -70,7 +68,21 @@ def main():
         assert first_settings == second_settings
         pairs[family] = {"baseline_run": base, "speculative_run": spec,
                          "speedup": second["tokens_per_second"] / first["tokens_per_second"]}
-    write_json(ROOT / "followup-results.json", {"runs": runs, "throughput_pairs": pairs})
+    report = {"runs": runs, "throughput_pairs": pairs}
+    bf16_tag = "qwen35-precision-bf16-eager"
+    nvfp4_tag = "qwen35-length-base"
+    bf16, nvfp4 = runs.get(bf16_tag, {}), runs.get(nvfp4_tag, {})
+    if bf16.get("exit_code") == 0 and "first_16" in nvfp4:
+        assert bf16["selected_rows"] == nvfp4["selected_rows"][:16]
+        for field in ("tokenizer", "temperature", "top_p", "seed_rule", "batch_invariant"):
+            assert bf16[field] == nvfp4[field], f"Precision comparison mismatches {field}"
+        for field in ("family", "mode", "samples", "cap", "context", "thinking", "offset", "wave"):
+            assert bf16["settings"][field] == nvfp4["settings"][field], f"Precision comparison mismatches {field}"
+        report["qwen35_precision_pair"] = {
+            "bf16_run": bf16_tag, "nvfp4_run": nvfp4_tag, "selected_rows": bf16["selected_rows"],
+            "bf16": bf16["metrics"], "nvfp4": nvfp4["first_16"],
+        }
+    write_json(ROOT / "followup-results.json", report)
     for tag, run in runs.items():
         print(tag, run.get("completed_problems", 0), run["exit_code"], flush=True)
 
