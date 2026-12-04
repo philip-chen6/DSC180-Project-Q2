@@ -165,3 +165,39 @@ original BF16 tokenizer and chat template render each matched pair.
 | Qwen3 NVFP4 non-thinking, first 16 | [16 problems × 8, 16,384-token cap](followup-results.json) | 39/128 correct (30.47%), 8/16 mixed (50%), 0/128 capped. Median/mean/p90/p95/p99/max 2,052 / 2,594.84 / 5,395.3 / 6,148.65 / 7,338.41 / 9,457. Native FP4 GEMM, peak 11,475.06 MiB, 8 scheduled sequences, capacity 2.56× at 17,408 context. |
 | Qwen3 NVFP4 thinking, first 16 | [16 problems × 8, 16,384-token cap](followup-results.json) | 86/128 correct (67.19%), 4/16 mixed (25%), 39/128 capped (30.47%). Median/mean/p90/p95/p99/max 10,506 / 10,787.16 / 16,384 / 16,384 / 16,384 / 16,384. Peak 11,936.71 MiB, 8 scheduled sequences, capacity 2.82× at 17,408 context. All 128 outputs emitted an opening tag and 89 closed the thinking block. |
 | Qwen3 greedy checks | [NVFP4 token comparison](followup-qwen3-nvfp4-greedy.json) · [BF16 token comparison](followup-qwen3-bf16-greedy.json) | The baseline and DFlash produced identical token IDs on all three prompts at both precisions (0/3 differences each). Both pairs ran with `VLLM_BATCH_INVARIANT=1`. |
+| Qwen3 NVFP4 DFlash timing | [Matched baseline and DFlash, 32 problems × 1, 16,384-token cap](followup-results.json) | 347.21 → 766.34 tok/s (2.207×), mean acceptance length 4.850 tokens (60,727/236,610 accepted drafts over 15,774 verification steps), peak 11,661.00 → 11,456.50 MiB. Sampled accuracy 12/32 in each arm. Both engines used 4 scheduled sequences, a 512-token prefill budget, and a 0.88 memory fraction. |
+| Follow-up environment | [Hardware capture](environment.json) and [per-run package versions](followup-results.json) | RTX 5070, 12,227 MiB visible, SM120, driver 621.01, Ubuntu 24.04 WSL2. vLLM 0.32.0, PyTorch 2.13.0 with CUDA 13.0, Transformers 5.19.0, and Math-Verify 0.9.0. |
+| Recovered BF16 memory limits | [Exact startup errors and failed run settings](followup-results.json) | The compiled 17,408-context baseline required 0.63 GiB of KV cache and had 0.49 GiB available. The initial 4,608-context DFlash greedy run needed 0.74 GiB and had 0.33 GiB. Eager execution and smaller prefill budgets preserved both requested output caps. |
+| Final audit | [Raw archive checksums, metrics, and errors](followup-results.json) | Math-Verify rescoring reproduced all 1,152 accuracy labels from the nine sampled benchmark runs. The original logs recorded 11 `Timeout during parsing:` warnings with no parsed answer, including 5 in the Qwen3.5 BF16 precision run, 5 in the Qwen3.5 NVFP4 non-thinking length run, and 1 in the Qwen3.5 NVFP4 DFlash timing arm. |
+
+### Follow-up measurement settings
+
+The long runs use a 16,384-token output cap, 17,408-token context, target
+sampling at temperature 1.0 and top-p 1.0, and seed `42 + dataset row index`.
+The length comparison uses eight samples per prompt. The original tokenizer
+renders each mode with `enable_thinking` set explicitly. Scoring requires a
+boxed answer after the last closing thinking tag when one appears. A response
+that reaches the cap inside the thinking block has no final answer to score.
+
+The timings use one sample per prompt and the same first 32 DAPO problems in
+both arms. Throughput divides returned output tokens by the sum of generation
+wall times after the excluded warmup. Reported concurrency is the KV-cache
+capacity at full context. The scheduled sequence limit controls the number of
+requests the engine attempts to run together. Peak memory is sampled device
+memory, including the display workload. The Qwen3.5 drafter proposes up to
+seven tokens per verification step. The Qwen3 drafter uses the 15-token setting
+from its [model card](https://huggingface.co/z-lab/Qwen3-4B-DFlash-b16).
+
+The greedy checks use temperature 0, a 4,096-token cap, and the same three
+prompts as the initial report. `VLLM_BATCH_INVARIANT=1` worked for Qwen3. The
+Qwen3.5 check records results with it disabled after the GDN attention error.
+The Qwen3.5 timing accuracy counts come from 32 independently sampled
+completions per arm and are reported alongside the separate greedy check.
+
+Use the Q2 environment above and fetch the pinned [NVFP4 snapshots](followup-models.json)
+alongside the original model snapshots. Run `followup.sh` with a unique tag and
+the arguments in the [run settings](followup-results.json). Use
+`MAX_JOBS=1 FLASHINFER_NVCC_THREADS=1` for the first SM120 kernel build. Once
+models and tokenizers are cached, `HF_HUB_OFFLINE=1` keeps replay launches local.
+Run `python benchmarks/q2-prelim/followup_export.py` to check the saved archives
+and rebuild the measured results.

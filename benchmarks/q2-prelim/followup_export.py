@@ -28,8 +28,13 @@ def load_run(log):
         run["host_errors"] = host_errors.read_text(encoding="utf-8-sig").splitlines()
     if status and not run["errors"]:
         run["last_log_lines"] = [line for line in text.splitlines() if line.strip()][-6:]
+    kernel_pattern = r"Using \w*NvFp4LinearKernel for NVFP4 GEMM|Building JIT module fp4_gemm_cutlass_sm120"
     run["kernel_evidence"] = list(dict.fromkeys(line.split("] ")[-1] for line in text.splitlines()
-                                  if re.search(r"NVFP4.*kernel|NvFp4.*Kernel|quantization as part", line, re.I)))
+                                                  if re.search(kernel_pattern, line)))
+    run["math_verify_warnings"] = {
+        "parse_timeouts": len(re.findall(r"^Timeout during parsing:", text, re.MULTILINE)),
+        "verification_timeouts": len(re.findall(r"^Timeout during verification:", text, re.MULTILINE)),
+    }
     if not path.is_file():
         return run
 
