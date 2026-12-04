@@ -1,0 +1,20 @@
+{
+  "baseline_run": "qwen3-bf16-bi-base",
+  "speculative_run": "qwen3-bf16-bi-spec",
+  "target": {
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "weight_bytes": 8044982000,
+    "weight_files": {
+      "model-00001-of-00003.safetensors": 3957900840,
+      "model-00002-of-00003.safetensors": 3987450520,
+      "model-00003-of-00003.safetensors": 99630640
+    },
+    "safetensors_parameters": 4022468096
+  },
+  "batch_invariant": "1",
+  "greedy_cap": 4096,
+  "prompts": 3,
+  "token_sequence_mismatches": 0,
+  "differences": []
+}

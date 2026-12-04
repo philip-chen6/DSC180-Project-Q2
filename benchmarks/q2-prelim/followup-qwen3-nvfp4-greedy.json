@@ -1,0 +1,22 @@
+{
+  "baseline_run": "qwen3-nvfp4-bi-base",
+  "speculative_run": "qwen3-nvfp4-bi-spec",
+  "target": {
+    "repo": "kaitchup/Qwen3-4B-NVFP4",
+    "revision": "1df44daf31b18031c75f147877b661a4f34bfb7e",
+    "weight_files": {
+      "model.safetensors": 3600091264
+    },
+    "base": "Qwen/Qwen3-4B",
+    "download": {
+      "transport": "Hugging Face Hub HTTPS with HF_HUB_DISABLE_XET=1",
+      "verified_pinned_weight_sizes": true,
+      "recovered_xet_error": "RuntimeError: Task error: File reconstruction error: CAS Client Error: Format error: I/O error: error decoding response body"
+    }
+  },
+  "batch_invariant": "1",
+  "greedy_cap": 4096,
+  "prompts": 3,
+  "token_sequence_mismatches": 0,
+  "differences": []
+}

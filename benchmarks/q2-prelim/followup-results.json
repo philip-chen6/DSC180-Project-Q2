@@ -1,5 +1,185 @@
 {
   "runs": {
+    "qwen3-bf16-bi-base": {
+      "settings": {
+        "command": "run",
+        "tag": "qwen3-bf16-bi-base",
+        "family": "qwen3",
+        "precision": "bf16",
+        "mode": "greedy",
+        "problems": 3,
+        "offset": 0,
+        "samples": 1,
+        "cap": 4096,
+        "context": 4608,
+        "max_seqs": 1,
+        "max_batched_tokens": 128,
+        "wave": 1,
+        "utilization": 0.895,
+        "thinking": false,
+        "spec": false,
+        "draft_tokens": 15,
+        "eager": true
+      },
+      "target": {
+        "repo": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "weight_bytes": 8044982000,
+        "weight_files": {
+          "model-00001-of-00003.safetensors": 3957900840,
+          "model-00002-of-00003.safetensors": 3987450520,
+          "model-00003-of-00003.safetensors": 99630640
+        },
+        "safetensors_parameters": 4022468096
+      },
+      "tokenizer": {
+        "repo": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "weight_bytes": 8044982000,
+        "weight_files": {
+          "model-00001-of-00003.safetensors": 3957900840,
+          "model-00002-of-00003.safetensors": 3987450520,
+          "model-00003-of-00003.safetensors": 99630640
+        },
+        "safetensors_parameters": 4022468096
+      },
+      "draft": null,
+      "software": {
+        "torch": "2.13.0",
+        "vllm": "0.32.0",
+        "transformers": "5.19.0",
+        "math-verify": "0.9.0"
+      },
+      "batch_invariant": "1",
+      "temperature": 0,
+      "top_p": 1.0,
+      "seed_rule": "42 + original dataset row index",
+      "build_env": {
+        "MAX_JOBS": "1",
+        "FLASHINFER_NVCC_THREADS": "1"
+      },
+      "prompt_token_sha256": "e5ff2d4bfa8aa51d1009871f79aee15eba7462ba12b2b2ddb88ab5c494fd3456",
+      "completed_problems": 3,
+      "complete": true,
+      "selected_rows": [
+        3720,
+        825,
+        9370
+      ],
+      "generation_seconds": 137.46893996200015,
+      "gpu_memory": {
+        "pre_engine_bytes": 831877120,
+        "peak_device_bytes": 12470255616
+      },
+      "counter_delta": {},
+      "raw_sha256": "f9b62e319c962382782672f6211ea2464c351a884ceb9e6369bc1f5cb574e1ec",
+      "vllm_reported_capacity": [
+        {
+          "context_tokens": 4608,
+          "sequences": 4.82
+        }
+      ],
+      "exit_code": 0,
+      "log_sha256": "6dfee606e89ef3d58d2c5b0e8786ffe1f602d3a69e23d4ce34381f905e5ca9de",
+      "errors": [],
+      "kernel_evidence": []
+    },
+    "qwen3-bf16-bi-spec": {
+      "settings": {
+        "command": "run",
+        "tag": "qwen3-bf16-bi-spec",
+        "family": "qwen3",
+        "precision": "bf16",
+        "mode": "greedy",
+        "problems": 3,
+        "offset": 0,
+        "samples": 1,
+        "cap": 4096,
+        "context": 4608,
+        "max_seqs": 1,
+        "max_batched_tokens": 128,
+        "wave": 1,
+        "utilization": 0.895,
+        "thinking": false,
+        "spec": true,
+        "draft_tokens": 15,
+        "eager": true
+      },
+      "target": {
+        "repo": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "weight_bytes": 8044982000,
+        "weight_files": {
+          "model-00001-of-00003.safetensors": 3957900840,
+          "model-00002-of-00003.safetensors": 3987450520,
+          "model-00003-of-00003.safetensors": 99630640
+        },
+        "safetensors_parameters": 4022468096
+      },
+      "tokenizer": {
+        "repo": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "weight_bytes": 8044982000,
+        "weight_files": {
+          "model-00001-of-00003.safetensors": 3957900840,
+          "model-00002-of-00003.safetensors": 3987450520,
+          "model-00003-of-00003.safetensors": 99630640
+        },
+        "safetensors_parameters": 4022468096
+      },
+      "draft": {
+        "repo": "z-lab/Qwen3-4B-DFlash-b16",
+        "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+        "weight_bytes": 1074860568,
+        "weight_files": {
+          "model.safetensors": 1074860568
+        },
+        "safetensors_parameters": 537427200
+      },
+      "software": {
+        "torch": "2.13.0",
+        "vllm": "0.32.0",
+        "transformers": "5.19.0",
+        "math-verify": "0.9.0"
+      },
+      "batch_invariant": "1",
+      "temperature": 0,
+      "top_p": 1.0,
+      "seed_rule": "42 + original dataset row index",
+      "build_env": {
+        "MAX_JOBS": "1",
+        "FLASHINFER_NVCC_THREADS": "1"
+      },
+      "prompt_token_sha256": "e5ff2d4bfa8aa51d1009871f79aee15eba7462ba12b2b2ddb88ab5c494fd3456",
+      "completed_problems": 3,
+      "complete": true,
+      "selected_rows": [
+        3720,
+        825,
+        9370
+      ],
+      "generation_seconds": 22.882690234997426,
+      "gpu_memory": {
+        "pre_engine_bytes": 831877120,
+        "peak_device_bytes": 12161843200
+      },
+      "counter_delta": {
+        "vllm:spec_decode_num_drafts": 805.0,
+        "vllm:spec_decode_num_draft_tokens": 12075.0,
+        "vllm:spec_decode_num_accepted_tokens": 5508.0
+      },
+      "raw_sha256": "f9b62e319c962382782672f6211ea2464c351a884ceb9e6369bc1f5cb574e1ec",
+      "vllm_reported_capacity": [
+        {
+          "context_tokens": 4608,
+          "sequences": 2.35
+        }
+      ],
+      "exit_code": 0,
+      "log_sha256": "022ef839df35278f292785040de955605c767e05d115062b0f387bcfe31e141e",
+      "errors": [],
+      "kernel_evidence": []
+    },
     "qwen3-length-base": {
       "settings": {
         "command": "run",
@@ -296,15 +476,200 @@
         "outputs_with_closing_tag": 89
       }
     },
+    "qwen3-long-spec": {
+      "vllm_reported_capacity": [],
+      "exit_code": null,
+      "log_sha256": "5cc72363a3994e4fa73460d2e1ba2b86773bbe16a3a2faae0b890b2ce15e1f4b",
+      "errors": [],
+      "kernel_evidence": [
+        "Initializing a V1 LLM engine (v0.32.0) with config: model='/home/philip/.cache/huggingface/hub/models--kaitchup--Qwen3-4B-NVFP4/snapshots/1df44daf31b18031c75f147877b661a4f34bfb7e', speculative_config=SpeculativeConfig(method='dflash', model='z-lab/Qwen3-4B-DFlash-b16', num_spec_tokens=15), tokenizer='/home/philip/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c', skip_tokenizer_init=False, tokenizer_mode=auto, revision=1df44daf31b18031c75f147877b661a4f34bfb7e, tokenizer_revision=1cfa9a7208912126459214e8b04321603b3df60c, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=17408, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=compressed-tensors, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=/home/philip/.cache/huggingface/hub/models--kaitchup--Qwen3-4B-NVFP4/snapshots/1df44daf31b18031c75f147877b661a4f34bfb7e, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [512], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 128, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+        "Using FlashInferCutlassNvFp4LinearKernel for NVFP4 GEMM"
+      ]
+    },
+    "qwen3-nvfp4-bi-base": {
+      "settings": {
+        "command": "run",
+        "tag": "qwen3-nvfp4-bi-base",
+        "family": "qwen3",
+        "precision": "nvfp4",
+        "mode": "greedy",
+        "problems": 3,
+        "offset": 0,
+        "samples": 1,
+        "cap": 4096,
+        "context": 4608,
+        "max_seqs": 1,
+        "max_batched_tokens": 512,
+        "wave": 1,
+        "utilization": 0.88,
+        "thinking": false,
+        "spec": false,
+        "draft_tokens": 15,
+        "eager": false
+      },
+      "target": {
+        "repo": "kaitchup/Qwen3-4B-NVFP4",
+        "revision": "1df44daf31b18031c75f147877b661a4f34bfb7e",
+        "weight_files": {
+          "model.safetensors": 3600091264
+        },
+        "base": "Qwen/Qwen3-4B",
+        "download": {
+          "transport": "Hugging Face Hub HTTPS with HF_HUB_DISABLE_XET=1",
+          "verified_pinned_weight_sizes": true,
+          "recovered_xet_error": "RuntimeError: Task error: File reconstruction error: CAS Client Error: Format error: I/O error: error decoding response body"
+        }
+      },
+      "tokenizer": {
+        "repo": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "weight_bytes": 8044982000,
+        "weight_files": {
+          "model-00001-of-00003.safetensors": 3957900840,
+          "model-00002-of-00003.safetensors": 3987450520,
+          "model-00003-of-00003.safetensors": 99630640
+        },
+        "safetensors_parameters": 4022468096
+      },
+      "draft": null,
+      "software": {
+        "torch": "2.13.0",
+        "vllm": "0.32.0",
+        "transformers": "5.19.0",
+        "math-verify": "0.9.0"
+      },
+      "batch_invariant": "1",
+      "temperature": 0,
+      "top_p": 1.0,
+      "seed_rule": "42 + original dataset row index",
+      "build_env": {
+        "MAX_JOBS": "1",
+        "FLASHINFER_NVCC_THREADS": "1"
+      },
+      "prompt_token_sha256": "e5ff2d4bfa8aa51d1009871f79aee15eba7462ba12b2b2ddb88ab5c494fd3456",
+      "completed_problems": 3,
+      "complete": true,
+      "selected_rows": [
+        3720,
+        825,
+        9370
+      ],
+      "generation_seconds": 77.00783134300218,
+      "gpu_memory": {
+        "pre_engine_bytes": 831877120,
+        "peak_device_bytes": 12264603648
+      },
+      "counter_delta": {},
+      "raw_sha256": "2e19013669e89e7ef19ca2b20ed7c8ad39359a8a8c01e6fa7d45fd4f687fa3b4",
+      "vllm_reported_capacity": [
+        {
+          "context_tokens": 4608,
+          "sequences": 11.02
+        }
+      ],
+      "exit_code": 0,
+      "log_sha256": "451dbbdd4e498c0ed0f09577dad814ec6bd15c1c9afd0c73cb08d724c9e298ba",
+      "errors": [],
+      "kernel_evidence": [
+        "Initializing a V1 LLM engine (v0.32.0) with config: model='/home/philip/.cache/huggingface/hub/models--kaitchup--Qwen3-4B-NVFP4/snapshots/1df44daf31b18031c75f147877b661a4f34bfb7e', speculative_config=None, tokenizer='/home/philip/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c', skip_tokenizer_init=False, tokenizer_mode=auto, revision=1df44daf31b18031c75f147877b661a4f34bfb7e, tokenizer_revision=1cfa9a7208912126459214e8b04321603b3df60c, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4608, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=compressed-tensors, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=/home/philip/.cache/huggingface/hub/models--kaitchup--Qwen3-4B-NVFP4/snapshots/1df44daf31b18031c75f147877b661a4f34bfb7e, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [512], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 2, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+        "Using CutlassNvFp4LinearKernel for NVFP4 GEMM"
+      ]
+    },
     "qwen3-nvfp4-bi-spec": {
+      "settings": {
+        "command": "run",
+        "tag": "qwen3-nvfp4-bi-spec",
+        "family": "qwen3",
+        "precision": "nvfp4",
+        "mode": "greedy",
+        "problems": 3,
+        "offset": 0,
+        "samples": 1,
+        "cap": 4096,
+        "context": 4608,
+        "max_seqs": 1,
+        "max_batched_tokens": 512,
+        "wave": 1,
+        "utilization": 0.88,
+        "thinking": false,
+        "spec": true,
+        "draft_tokens": 15,
+        "eager": false
+      },
+      "target": {
+        "repo": "kaitchup/Qwen3-4B-NVFP4",
+        "revision": "1df44daf31b18031c75f147877b661a4f34bfb7e",
+        "weight_files": {
+          "model.safetensors": 3600091264
+        },
+        "base": "Qwen/Qwen3-4B",
+        "download": {
+          "transport": "Hugging Face Hub HTTPS with HF_HUB_DISABLE_XET=1",
+          "verified_pinned_weight_sizes": true,
+          "recovered_xet_error": "RuntimeError: Task error: File reconstruction error: CAS Client Error: Format error: I/O error: error decoding response body"
+        }
+      },
+      "tokenizer": {
+        "repo": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "weight_bytes": 8044982000,
+        "weight_files": {
+          "model-00001-of-00003.safetensors": 3957900840,
+          "model-00002-of-00003.safetensors": 3987450520,
+          "model-00003-of-00003.safetensors": 99630640
+        },
+        "safetensors_parameters": 4022468096
+      },
+      "draft": {
+        "repo": "z-lab/Qwen3-4B-DFlash-b16",
+        "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+        "weight_bytes": 1074860568,
+        "weight_files": {
+          "model.safetensors": 1074860568
+        },
+        "safetensors_parameters": 537427200
+      },
+      "software": {
+        "torch": "2.13.0",
+        "vllm": "0.32.0",
+        "transformers": "5.19.0",
+        "math-verify": "0.9.0"
+      },
+      "batch_invariant": "1",
+      "temperature": 0,
+      "top_p": 1.0,
+      "seed_rule": "42 + original dataset row index",
+      "build_env": {
+        "MAX_JOBS": "1",
+        "FLASHINFER_NVCC_THREADS": "1"
+      },
+      "prompt_token_sha256": "e5ff2d4bfa8aa51d1009871f79aee15eba7462ba12b2b2ddb88ab5c494fd3456",
+      "completed_problems": 3,
+      "complete": true,
+      "selected_rows": [
+        3720,
+        825,
+        9370
+      ],
+      "generation_seconds": 11.400140189995,
+      "gpu_memory": {
+        "pre_engine_bytes": 831877120,
+        "peak_device_bytes": 11492851712
+      },
+      "counter_delta": {
+        "vllm:spec_decode_num_drafts": 788.0,
+        "vllm:spec_decode_num_draft_tokens": 11820.0,
+        "vllm:spec_decode_num_accepted_tokens": 6253.0
+      },
+      "raw_sha256": "2e19013669e89e7ef19ca2b20ed7c8ad39359a8a8c01e6fa7d45fd4f687fa3b4",
       "vllm_reported_capacity": [
         {
           "context_tokens": 4608,
           "sequences": 7.11
         }
       ],
-      "exit_code": null,
-      "log_sha256": "a81c5d282c5a6c4ef70f016ab866fc6edb81ad8804e1d4e45f957015d77a7ba5",
+      "exit_code": 0,
+      "log_sha256": "2acf22d329cc5340caeae8898ab08367ab7f565ef6aa137fc5af0b4c60e09bc0",
       "errors": [],
       "kernel_evidence": [
         "Initializing a V1 LLM engine (v0.32.0) with config: model='/home/philip/.cache/huggingface/hub/models--kaitchup--Qwen3-4B-NVFP4/snapshots/1df44daf31b18031c75f147877b661a4f34bfb7e', speculative_config=SpeculativeConfig(method='dflash', model='z-lab/Qwen3-4B-DFlash-b16', num_spec_tokens=15), tokenizer='/home/philip/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c', skip_tokenizer_init=False, tokenizer_mode=auto, revision=1df44daf31b18031c75f147877b661a4f34bfb7e, tokenizer_revision=1cfa9a7208912126459214e8b04321603b3df60c, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4608, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=compressed-tensors, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=/home/philip/.cache/huggingface/hub/models--kaitchup--Qwen3-4B-NVFP4/snapshots/1df44daf31b18031c75f147877b661a4f34bfb7e, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [512], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 32, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
